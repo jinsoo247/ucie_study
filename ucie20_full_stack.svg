@@ -1,0 +1,1399 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5400" height="2600" viewBox="0 0 5400 2600"><title>UCIe 2.0 | Protocol Layer ↔ D2D Adapter ↔ PHY • Full duplex</title>
+<rect x="0" y="0" width="5400" height="2600" rx="0" fill="#f4f8fa" stroke="#f4f8fa" stroke-width="2"/>
+<rect x="0" y="0" width="5400" height="130" rx="0" fill="#143247" stroke="#143247" stroke-width="2"/>
+<text x="790" y="58" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="45" font-weight="700">01    /    UCIe 2.0 전이중 링크 회로도</text>
+<text x="790" y="100" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#c3e4ec" font-size="25" font-weight="500">Protocol Layer   ↔   FDI   ↔   D2D Adapter   ↔   RDI   ↔   Logical PHY   ↔   Electrical PHY</text>
+<text x="2700" y="55" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="32" font-weight="700">DIE A   →   DIE B     /     DIE B   →   DIE A</text>
+<text x="2700" y="98" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#c3e4ec" font-size="23" font-weight="500">UCIe-S ×16    •    8 GT/s    •    DDR 4 GHz    •    FDI / RDI 16 B 예시    •    Standard 256 B Flit + Retry</text>
+<polyline points="3922,47 4158,47" stroke="#66e4d9" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<text x="4040" y="92" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#66e4d9" font-size="24" font-weight="700">DATA  데이터</text>
+<polyline points="4272,47 4508,47" stroke="#d1bbff" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<text x="4390" y="92" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#d1bbff" font-size="24" font-weight="700">CLOCK  클록</text>
+<polyline points="4622,47 4858,47" stroke="#ffbd8d" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<text x="4740" y="92" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#ffbd8d" font-size="24" font-weight="700">CTRL  상태·수락</text>
+<polyline points="4972,47 5208,47" stroke="#98caff" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<text x="5090" y="92" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#98caff" font-size="24" font-weight="700">SB  사이드밴드</text>
+<g transform="translate(1500 0)">
+<rect xmlns="http://www.w3.org/2000/svg" x="24" y="154" width="1030" height="1088" fill="#fff" stroke="#b5c8d1" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="539.0" y="187" fill="#143247" font-size="23" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DIE A</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1063" y="154" width="274" height="1088" fill="#e6edf0" stroke="#b5c8d1" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1200.0" y="187" fill="#143247" font-size="23" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PACKAGE</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1346" y="154" width="1030" height="1088" fill="#fff" stroke="#b5c8d1" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1861.0" y="187" fill="#143247" font-size="23" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DIE B</text>
+<text xmlns="http://www.w3.org/2000/svg" x="250" y="223" fill="#006c72" font-size="21" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">A   TX   /   Adapter → PHY</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2150" y="223" fill="#006c72" font-size="21" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">B   RX   /   PHY → Adapter</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="43" y="275" width="122" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="104.0" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RDI</text>
+<text xmlns="http://www.w3.org/2000/svg" x="104.0" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lclk_A</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="371" y="275" width="146" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="444.0" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Tx FIFO</text>
+<text xmlns="http://www.w3.org/2000/svg" x="444.0" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">128 b × depth</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="552" y="275" width="169" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="636.5" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Lane map</text>
+<text xmlns="http://www.w3.org/2000/svg" x="636.5" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">scramble · k</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="766" y="275" width="139" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="835.5" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">8:1 SER</text>
+<text xmlns="http://www.w3.org/2000/svg" x="835.5" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DDR MUX</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="165,306 371,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="371,306 361,301 361,311" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="517,306 552,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="552,306 542,301 542,311" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="721,306 766,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="766,306 756,301 756,311" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="905,306 960,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,306 950,301 950,311" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="266" y="293" fill="#006c72" font-size="18" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lp_data[127:0]</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,287 999,306 960,325" fill="white" stroke="#006c72" stroke-width="2.5" />
+<text xmlns="http://www.w3.org/2000/svg" x="977" y="271" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXD</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,306 1401,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,306 1391,301 1391,311" fill="#006c72" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="306" r="6" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="295" fill="#006c72" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXDATA[k]</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="306" r="6" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="295" fill="#006c72" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXDATA[k]</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,287 1440,306 1401,325" fill="white" stroke="#006c72" stroke-width="2.5" />
+<text xmlns="http://www.w3.org/2000/svg" x="1420" y="272" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXD</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1440,306 1480,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1480,306 1470,301 1470,311" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1480" y="275" width="151" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1555.5" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DFF × 2</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1555.5" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">even / odd</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1668" y="275" width="151" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1743.5" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">1:8 DES</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1743.5" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">byte align</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1857" y="275" width="150" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1932.0" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Rx FIFO</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1932.0" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">128 b × depth</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="2040" y="275" width="133" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2106.5" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">복원</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2106.5" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">역매핑¹</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="2238" y="275" width="119" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2297.5" y="303" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RDI</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2297.5" y="326" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lclk_B</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1631,306 1668,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1668,306 1658,301 1658,311" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1819,306 1857,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1857,306 1847,301 1847,311" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="2007,306 2040,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2040,306 2030,301 2030,311" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="2173,306 2238,306" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2238,306 2228,301 2228,311" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="2220" y="259" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">pl_data[127:0]</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="206" y="376" width="135" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="273.5" y="404" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">수락 AND</text>
+<text xmlns="http://www.w3.org/2000/svg" x="273.5" y="427" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">↑lclk_A</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="103,337 103,390 206,390" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="206,390 196,385 196,395" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="147" y="374" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lp_valid</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="69,337 69,423 206,423" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="206,423 196,418 196,428" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="131" y="414" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lp_irdy</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="341,407 405,407 405,337" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="405,337 400,347 410,347" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="369" y="394" fill="#a24a10" font-size="15" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">WR</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="488,337 488,464 72,464 72,443" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="72,443 45,443 45,362 54,362 54,337" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="54,337 49,347 59,347" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="268" cy="464" r="4" fill="#a24a10" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="268,464 268,438" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="268,438 263,448 273,448" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="381" y="455" fill="#a24a10" font-size="17" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">pl_trdy</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="572,251 463,251 463,275" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="463,275 468,265 458,265" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="673" y="256" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RD · word load</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="575" y="377" width="173" height="62" fill="#fff" stroke="#7145ad" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="661.5" y="405" fill="#7145ad" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PLL / DLL</text>
+<text xmlns="http://www.w3.org/2000/svg" x="661.5" y="428" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">REFCLK → 4 GHz</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="748,408 777,408" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="777,408 767,403 767,413" fill="#7145ad" />
+<rect xmlns="http://www.w3.org/2000/svg" x="777" y="377" width="127" height="62" fill="#fff" stroke="#7145ad" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="840.5" y="405" fill="#7145ad" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PI + DCC</text>
+<text xmlns="http://www.w3.org/2000/svg" x="840.5" y="428" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">위상·듀티</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="762,408 762,355 835,355 835,337" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="835,337 830,347 840,347" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="762" cy="408" r="4" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="904,391 960,391" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,391 950,386 950,396" fill="#7145ad" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,372 999,391 960,410" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,391 1401,391" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,391 1391,386 1391,396" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="391" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="380" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXCKP</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="391" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="380" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCKP</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,391 1460,391" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1460,391 1450,386 1450,396" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="904,430 960,430" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,430 950,425 950,435" fill="#7145ad" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,411 999,430 960,449" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,430 1401,430" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,430 1391,425 1391,435" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="430" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="419" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXCKN</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="430" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="419" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCKN</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,430 1460,430" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1460,430 1450,425 1450,435" fill="#7145ad" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1460" y="378" width="181" height="62" fill="#fff" stroke="#7145ad" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1550.5" y="406" fill="#7145ad" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCK / 위상 분배</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1550.5" y="429" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">0° · 180°</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1555,378 1555,337" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1555,337 1550,347 1560,347" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1743,337 1743,368 1900,368 1900,337" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1900,337 1895,347 1905,347" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1822" y="390" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">word WR</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1868,248 1970,248 1970,275" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1970,275 1975,265 1965,265" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1798" y="254" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RD · lclk_B</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1970,337 1970,415 2299,415 2299,337" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2299,337 2294,347 2304,347" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="2135" y="405" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">pl_valid</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="704" y="470" width="214" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="811.0" y="507" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">8 UI Valid 프레이머</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="918,501 960,501" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,501 950,496 950,506" fill="#a24a10" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,482 999,501 960,520" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,501 1401,501" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,501 1391,496 1391,506" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="501" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="490" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXVLD</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="501" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="490" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXVLD</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,482 1440,501 1401,520" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1440,501 1480,501" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1480,501 1470,496 1470,506" fill="#a24a10" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1480" y="470" width="235" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1597.5" y="507" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Valid 판정 → word align</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="704" y="540" width="214" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="811.0" y="577" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Track 패턴 선택</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="918,571 960,571" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,571 950,566 950,576" fill="#a24a10" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,552 999,571 960,590" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,571 1401,571" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,571 1391,566 1391,576" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="571" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="560" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXTRK</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="571" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="560" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXTRK</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,552 1440,571 1401,590" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1440,571 1480,571" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1480,571 1470,566 1470,576" fill="#a24a10" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1480" y="540" width="235" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1597.5" y="577" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Track 위상 관측</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1617,440 1617,470" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1617,470 1622,460 1612,460" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1715,501 1793,501 1793,337" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1793,337 1788,347 1798,347" fill="#a24a10" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1715,571 1836,571 1836,452 1515,452 1515,440" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1515,440 1510,450 1520,450" fill="#a24a10" />
+<rect xmlns="http://www.w3.org/2000/svg" x="245" y="505" width="262" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="376.0" y="533" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">LTSM / 송신 제어</text>
+<text xmlns="http://www.w3.org/2000/svg" x="376.0" y="556" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Valid 생성 · 패턴 선택</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="507,536 577,536 577,501 704,501" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="704,501 694,496 694,506" fill="#a24a10" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="577,536 577,571 704,571" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="704,571 694,566 694,576" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="577" cy="536" r="4" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="2110" y="503" fill="#a24a10" font-size="18" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">VLD로 유효한 바이트 경계 판정</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2110" y="565" fill="#a24a10" font-size="18" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Track으로 Rx 클록 경로 보정</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2150" y="632" fill="#006c72" font-size="21" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">B   TX   /   Adapter → PHY</text>
+<text xmlns="http://www.w3.org/2000/svg" x="250" y="632" fill="#006c72" font-size="21" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">A   RX   /   PHY → Adapter</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="2235" y="684" width="122" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2296.0" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RDI</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2296.0" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lclk_B</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1883" y="684" width="146" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1956.0" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Tx FIFO</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1956.0" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">128 b × depth</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1679" y="684" width="169" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1763.5" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Lane map</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1763.5" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">scramble · k</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1495" y="684" width="139" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1564.5" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">8:1 SER</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1564.5" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DDR MUX</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="2235,715 2029,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2029,715 2039,720 2039,710" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1883,715 1848,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1848,715 1858,720 1858,710" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1679,715 1634,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1634,715 1644,720 1644,710" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1495,715 1440,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,715 1450,720 1450,710" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="2134" y="702" fill="#006c72" font-size="18" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lp_data[127:0]</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,696 1401,715 1440,734" fill="white" stroke="#006c72" stroke-width="2.5" />
+<text xmlns="http://www.w3.org/2000/svg" x="1423" y="680" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXD</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,715 999,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,715 1009,720 1009,710" fill="#006c72" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="715" r="6" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="704" fill="#006c72" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXDATA[k]</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="715" r="6" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="704" fill="#006c72" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXDATA[k]</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,696 960,715 999,734" fill="white" stroke="#006c72" stroke-width="2.5" />
+<text xmlns="http://www.w3.org/2000/svg" x="980" y="681" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXD</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="960,715 920,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="920,715 930,720 930,710" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="769" y="684" width="151" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="844.5" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DFF × 2</text>
+<text xmlns="http://www.w3.org/2000/svg" x="844.5" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">even / odd</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="581" y="684" width="151" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="656.5" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">1:8 DES</text>
+<text xmlns="http://www.w3.org/2000/svg" x="656.5" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">byte align</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="393" y="684" width="150" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="468.0" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Rx FIFO</text>
+<text xmlns="http://www.w3.org/2000/svg" x="468.0" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">128 b × depth</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="227" y="684" width="133" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="293.5" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">복원</text>
+<text xmlns="http://www.w3.org/2000/svg" x="293.5" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">역매핑¹</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="43" y="684" width="119" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="102.5" y="712" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RDI</text>
+<text xmlns="http://www.w3.org/2000/svg" x="102.5" y="735" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lclk_A</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="769,715 732,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="732,715 742,720 742,710" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="581,715 543,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="543,715 553,720 553,710" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="393,715 360,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="360,715 370,720 370,710" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="227,715 162,715" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="162,715 172,720 172,710" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="180" y="668" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">pl_data[127:0]</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="2059" y="785" width="135" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2126.5" y="813" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">수락 AND</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2126.5" y="836" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">↑lclk_B</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="2297,746 2297,799 2194,799" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2194,799 2204,804 2204,794" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="2253" y="783" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lp_valid</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="2331,746 2331,832 2194,832" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2194,832 2204,837 2204,827" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="2269" y="823" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">lp_irdy</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="2059,816 1995,816 1995,746" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1995,746 1990,756 2000,756" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="2031" y="803" fill="#a24a10" font-size="15" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">WR</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1912,746 1912,873 2328,873 2328,852" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="2328,852 2355,852 2355,771 2346,771 2346,746" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2346,746 2341,756 2351,756" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="2132" cy="873" r="4" fill="#a24a10" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="2132,873 2132,847" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2132,847 2127,857 2137,857" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="2019" y="864" fill="#a24a10" font-size="17" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">pl_trdy</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1828,660 1937,660 1937,684" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1937,684 1942,674 1932,674" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1727" y="665" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RD · word load</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1652" y="786" width="173" height="62" fill="#fff" stroke="#7145ad" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1738.5" y="814" fill="#7145ad" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PLL / DLL</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1738.5" y="837" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">REFCLK → 4 GHz</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1652,817 1623,817" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1623,817 1633,822 1633,812" fill="#7145ad" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1496" y="786" width="127" height="62" fill="#fff" stroke="#7145ad" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1559.5" y="814" fill="#7145ad" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PI + DCC</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1559.5" y="837" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">위상·듀티</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1638,817 1638,764 1565,764 1565,746" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1565,746 1560,756 1570,756" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1638" cy="817" r="4" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1496,800 1440,800" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,800 1450,805 1450,795" fill="#7145ad" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,781 1401,800 1440,819" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,800 999,800" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,800 1009,805 1009,795" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="800" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="789" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXCKP</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="800" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="789" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCKP</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,800 940,800" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="940,800 950,805 950,795" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1496,839 1440,839" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,839 1450,844 1450,834" fill="#7145ad" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,820 1401,839 1440,858" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,839 999,839" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,839 1009,844 1009,834" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="839" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="828" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXCKN</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="839" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="828" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCKN</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,839 940,839" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="940,839 950,844 950,834" fill="#7145ad" />
+<rect xmlns="http://www.w3.org/2000/svg" x="759" y="787" width="181" height="62" fill="#fff" stroke="#7145ad" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="849.5" y="815" fill="#7145ad" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCK / 위상 분배</text>
+<text xmlns="http://www.w3.org/2000/svg" x="849.5" y="838" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">0° · 180°</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="845,787 845,746" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="845,746 840,756 850,756" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="657,746 657,777 500,777 500,746" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="500,746 495,756 505,756" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="578" y="799" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">word WR</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="532,657 430,657 430,684" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="430,684 435,674 425,674" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="602" y="663" fill="#a24a10" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RD · lclk_A</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="430,746 430,824 101,824 101,746" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="101,746 96,756 106,756" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="265" y="814" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">pl_valid</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1482" y="879" width="214" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1589.0" y="916" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">8 UI Valid 프레이머</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1482,910 1440,910" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,910 1450,915 1450,905" fill="#a24a10" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,891 1401,910 1440,929" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,910 999,910" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,910 1009,915 1009,905" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="910" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="899" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXVLD</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="910" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="899" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXVLD</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,891 960,910 999,929" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="960,910 920,910" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="920,910 930,915 930,905" fill="#a24a10" />
+<rect xmlns="http://www.w3.org/2000/svg" x="685" y="879" width="235" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="802.5" y="916" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Valid 판정 → word align</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1482" y="949" width="214" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1589.0" y="986" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Track 패턴 선택</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1482,980 1440,980" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,980 1450,985 1450,975" fill="#a24a10" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,961 1401,980 1440,999" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,980 999,980" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,980 1009,985 1009,975" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="980" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="969" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXTRK</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="980" r="6" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="969" fill="#a24a10" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXTRK</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,961 960,980 999,999" fill="white" stroke="#a24a10" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="960,980 920,980" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="920,980 930,985 930,975" fill="#a24a10" />
+<rect xmlns="http://www.w3.org/2000/svg" x="685" y="949" width="235" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="802.5" y="986" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Track 위상 관측</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="783,849 783,879" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="783,879 788,869 778,869" fill="#7145ad" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="685,910 607,910 607,746" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="607,746 602,756 612,756" fill="#a24a10" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="685,980 564,980 564,861 885,861 885,849" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="885,849 880,859 890,859" fill="#a24a10" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1893" y="914" width="262" height="62" fill="#fff" stroke="#a24a10" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2024.0" y="942" fill="#a24a10" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">LTSM / 송신 제어</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2024.0" y="965" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Valid 생성 · 패턴 선택</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1893,945 1823,945 1823,910 1696,910" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1696,910 1706,915 1706,905" fill="#a24a10" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1823,945 1823,980 1696,980" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1696,980 1706,985 1706,975" fill="#a24a10" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1823" cy="945" r="4" fill="#a24a10" />
+<text xmlns="http://www.w3.org/2000/svg" x="290" y="912" fill="#a24a10" font-size="18" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">VLD로 유효한 바이트 경계 판정</text>
+<text xmlns="http://www.w3.org/2000/svg" x="290" y="974" fill="#a24a10" font-size="18" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Track으로 Rx 클록 경로 보정</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="50" y="1052" width="220" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="160.0" y="1080" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">LTSM / RDI cfg</text>
+<text xmlns="http://www.w3.org/2000/svg" x="160.0" y="1103" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">패킷 요청</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="322" y="1052" width="222" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="433.0" y="1080" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">중재 · 인코딩</text>
+<text xmlns="http://www.w3.org/2000/svg" x="433.0" y="1103" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">전송 단위 조립</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="598" y="1052" width="230" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="713.0" y="1080" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PISO + 게이트</text>
+<text xmlns="http://www.w3.org/2000/svg" x="713.0" y="1103" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">800 MHz SDR</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1572" y="1052" width="230" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1687.0" y="1080" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">SIPO + 카운터</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1687.0" y="1103" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">전달 클록으로 수신</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1856" y="1052" width="222" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1967.0" y="1080" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">패킷 디코더</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1967.0" y="1103" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">메시지 분배</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="2130" y="1052" width="220" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2240.0" y="1080" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">LTSM / RDI cfg</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2240.0" y="1103" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">수신 처리</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="270,1083 322,1083" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="322,1083 312,1078 312,1088" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="544,1083 598,1083" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="598,1083 588,1078 588,1088" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1802,1083 1856,1083" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1856,1083 1846,1078 1846,1088" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="2078,1083 2130,1083" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2130,1083 2120,1078 2120,1088" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="828,1064 960,1064" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,1064 950,1059 950,1069" fill="#23559d" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,1045 999,1064 960,1083" fill="white" stroke="#23559d" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,1064 1401,1064" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,1064 1391,1059 1391,1069" fill="#23559d" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="1064" r="6" fill="#23559d" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="1053" fill="#23559d" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXDATASB</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="1064" r="6" fill="#23559d" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="1053" fill="#23559d" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXDATASB</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,1045 1440,1064 1401,1083" fill="white" stroke="#23559d" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1440,1064 1572,1064" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1572,1064 1562,1059 1562,1069" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="828,1104 960,1104" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,1104 950,1099 950,1109" fill="#7145ad" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="960,1085 999,1104 960,1123" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="999,1104 1401,1104" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,1104 1391,1099 1391,1109" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="1104" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="1093" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXCKSB</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="1104" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="1093" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCKSB</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1401,1085 1440,1104 1401,1123" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1440,1104 1572,1104" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1572,1104 1562,1099 1562,1109" fill="#7145ad" />
+<rect xmlns="http://www.w3.org/2000/svg" x="2130" y="1156" width="220" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2240.0" y="1184" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">LTSM / RDI cfg</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2240.0" y="1207" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">패킷 요청</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1856" y="1156" width="222" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1967.0" y="1184" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">중재 · 인코딩</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1967.0" y="1207" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">전송 단위 조립</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="1572" y="1156" width="230" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1687.0" y="1184" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">PISO + 게이트</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1687.0" y="1207" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">800 MHz SDR</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="598" y="1156" width="230" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="713.0" y="1184" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">SIPO + 카운터</text>
+<text xmlns="http://www.w3.org/2000/svg" x="713.0" y="1207" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">전달 클록으로 수신</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="322" y="1156" width="222" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="433.0" y="1184" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">패킷 디코더</text>
+<text xmlns="http://www.w3.org/2000/svg" x="433.0" y="1207" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">메시지 분배</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="50" y="1156" width="220" height="62" fill="#fff" stroke="#23559d" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="160.0" y="1184" fill="#23559d" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">LTSM / RDI cfg</text>
+<text xmlns="http://www.w3.org/2000/svg" x="160.0" y="1207" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">수신 처리</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="2130,1187 2078,1187" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2078,1187 2088,1192 2088,1182" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1856,1187 1802,1187" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1802,1187 1812,1192 1812,1182" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="598,1187 544,1187" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="544,1187 554,1192 554,1182" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="322,1187 270,1187" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="270,1187 280,1192 280,1182" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1572,1168 1440,1168" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,1168 1450,1173 1450,1163" fill="#23559d" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,1149 1401,1168 1440,1187" fill="white" stroke="#23559d" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,1168 999,1168" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,1168 1009,1173 1009,1163" fill="#23559d" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="1168" r="6" fill="#23559d" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="1157" fill="#23559d" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXDATASB</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="1168" r="6" fill="#23559d" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="1157" fill="#23559d" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXDATASB</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,1149 960,1168 999,1187" fill="white" stroke="#23559d" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="960,1168 828,1168" fill="none" stroke="#23559d" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="828,1168 838,1173 838,1163" fill="#23559d" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1572,1208 1440,1208" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,1208 1450,1213 1450,1203" fill="#7145ad" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1440,1189 1401,1208 1440,1227" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1401,1208 999,1208" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,1208 1009,1213 1009,1203" fill="#7145ad" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1317" cy="1208" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1317" y="1197" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXCKSB</text>
+<circle xmlns="http://www.w3.org/2000/svg" cx="1083" cy="1208" r="6" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1083" y="1197" fill="#7145ad" font-size="16" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCKSB</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="999,1189 960,1208 999,1227" fill="white" stroke="#7145ad" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="960,1208 828,1208" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="828,1208 838,1213 838,1203" fill="#7145ad" />
+</g>
+<rect x="24" y="154" width="326" height="1088" rx="9" fill="#fff" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="24" y="154" width="326" height="45" rx="6" fill="#143247" stroke="#143247" stroke-width="2"/>
+<text x="187.0" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">PROTOCOL  A</text>
+<rect x="360" y="154" width="308" height="1088" rx="9" fill="#ecf3f8" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="360" y="154" width="308" height="45" rx="6" fill="#23559d" stroke="#23559d" stroke-width="2"/>
+<text x="514.0" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">FDI  A</text>
+<rect x="678" y="154" width="540" height="1088" rx="9" fill="#fff" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="678" y="154" width="540" height="45" rx="6" fill="#006c72" stroke="#006c72" stroke-width="2"/>
+<text x="948.0" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">D2D ADAPTER  A</text>
+<rect x="1228" y="154" width="275" height="1088" rx="9" fill="#ecf3f8" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="1228" y="154" width="275" height="45" rx="6" fill="#a24a10" stroke="#a24a10" stroke-width="2"/>
+<text x="1365.5" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">RDI  A</text>
+<text x="187" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="22" font-weight="700">TX   /   송신</text>
+<text x="948" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="21" font-weight="700">FLIT   /   생성 및 재전송</text>
+<text x="514" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_A   ↑</text>
+<text x="1366" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_A   ↑</text>
+<rect x="40" y="273.0" width="113" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="96.5" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">Packet</text>
+<text x="96.5" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">소스</text>
+<polyline points="153,306 183,306" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M183 306 l-11 -5 l0 10 Z"/>
+<rect x="183" y="265.0" width="152" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="259.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">TX FIFO</text>
+<text x="259.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">head · Q</text>
+<polyline points="191,273 191,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="197,273 197,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="321,273 321,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="327,273 327,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="335,306 694,306" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M694 306 l-11 -5 l0 10 Z"/>
+<text x="514.5" y="298" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">lp_data[127:0]</text>
+<polyline points="335,337 694,337" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M694 337 l-11 -5 l0 10 Z"/>
+<text x="514.5" y="329" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">lp_stream[7:0]</text>
+<rect x="694" y="265.0" width="138" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="763.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">입력 FIFO</text>
+<text x="763.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">W · R</text>
+<polyline points="702,273 702,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="708,273 708,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="818,273 818,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="824,273 824,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="832,306 863,306" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M863 306 l-11 -5 l0 10 Z"/>
+<rect x="863" y="273.0" width="164" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="945.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">Flit 조립</text>
+<text x="945.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">Seq · CRC</text>
+<polyline points="1027,306 1070,306" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M1070 306 l-11 -5 l0 10 Z"/>
+<rect x="1070" y="273.0" width="132" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="1136.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">TX MUX</text>
+<text x="1136.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">new / retry</text>
+<polyline points="1202,306 1543,306" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M1543 306 l-11 -5 l0 10 Z"/>
+<text x="1372.5" y="298" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">lp_data[127:0]</text>
+<path d="M548 398 H584 A37 37 0 0 1 584 472 H548 Z" fill="#fff2e6" stroke="#a24a10" stroke-width="2.5"/>
+<text x="579" y="442" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="24" font-weight="700">&amp;</text>
+<text x="585" y="496" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="700">F.fire</text>
+<path d="M1405 398 H1441 A37 37 0 0 1 1441 472 H1405 Z" fill="#fff2e6" stroke="#a24a10" stroke-width="2.5"/>
+<text x="1436" y="442" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="24" font-weight="700">&amp;</text>
+<text x="1442" y="496" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="700">R.fire</text>
+<polyline points="335,411 548,411" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M548 411 l-11 -5 l0 10 Z"/>
+<text x="441.5" y="403" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_valid</text>
+<polyline points="335,435 548,435" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M548 435 l-11 -5 l0 10 Z"/>
+<text x="441.5" y="427" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_irdy</text>
+<polyline points="694,499 335,499" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M335 499 l11 5 l0 -10 Z"/>
+<text x="420" y="489" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">pl_trdy</text>
+<polyline points="532,499 532,459 548,459" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M548 459 l-11 -5 l0 10 Z"/>
+<circle cx="532" cy="499" r="4.5" fill="#a24a10"/>
+<polyline points="1202,411 1405,411" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1405 411 l-11 -5 l0 10 Z"/>
+<text x="1303.5" y="403" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_valid</text>
+<polyline points="1202,435 1405,435" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1405 435 l-11 -5 l0 10 Z"/>
+<text x="1303.5" y="427" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_irdy</text>
+<polyline points="1543,499 1202,499" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1202 499 l11 5 l0 -10 Z"/>
+<text x="1287" y="489" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">pl_trdy</text>
+<polyline points="1389,499 1389,459 1405,459" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1405 459 l-11 -5 l0 10 Z"/>
+<circle cx="1389" cy="499" r="4.5" fill="#a24a10"/>
+<polyline points="621,435 761,435 761,347" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M761 347 l-5 11 l10 0 Z"/>
+<text x="661" y="425" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">WR</text>
+<polyline points="1478,435 1491,435 1491,370 1182,370 1182,390" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1182 390 l5 -11 l-10 0 Z"/>
+<text x="1350" y="363" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="700">R.fire → beat EN</text>
+<rect x="49" y="386" width="286" height="134" rx="9" fill="#fff8f1" stroke="#a24a10" stroke-width="2"/>
+<text x="192" y="417" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">TX control  ·  Q valid</text>
+<text x="192" y="451" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">RD = F.fire</text>
+<text x="192" y="488" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="17" font-weight="500">stall → head 유지</text>
+<polyline points="251,386 251,347" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M251 347 l-5 11 l10 0 Z"/>
+<rect x="1072" y="390" width="130" height="74" rx="9" fill="#fff8f1" stroke="#a24a10" stroke-width="2"/>
+<text x="1137" y="417" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">Beat FSM</text>
+<text x="1137" y="443" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="500">MUX sel</text>
+<polyline points="1137,390 1137,339" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1137 339 l-5 11 l10 0 Z"/>
+<polyline points="713,347 713,499 694,499" stroke="#a24a10" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="759" y="490" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">!full</text>
+<polyline points="1543,499 1531,499 1531,323 1543,323" stroke="#a24a10" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polyline points="1202,499 1182,499 1182,464" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1182 464 l-5 11 l10 0 Z"/>
+<rect x="863" y="398.0" width="164" height="66" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="945.0" y="428" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Replay RAM</text>
+<text x="945.0" y="451" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">ACK → free</text>
+<polyline points="1048,306 1048,368 947,368 947,398" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M947 398 l5 -11 l-10 0 Z"/>
+<circle cx="1048" cy="306" r="4.5" fill="#006c72"/>
+<polyline points="1027,431 1058,431 1058,351 1094,351 1094,339" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1094 339 l-5 11 l10 0 Z"/>
+<text x="965" y="493" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">TX Retry → SEL</text>
+<text x="187" y="550" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">↑ lclk_A   ·   F.fire</text>
+<text x="948" y="533" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">R.fire → beat++   ·   stall 시 출력 유지</text>
+<text x="187" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="22" font-weight="700">RX   /   수신</text>
+<text x="948" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="21" font-weight="700">FLIT   /   검사 및 분배</text>
+<text x="514" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_A   ↑</text>
+<text x="1366" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_A   ↑</text>
+<rect x="40" y="682.0" width="113" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="96.5" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">Packet</text>
+<text x="96.5" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">소비</text>
+<polyline points="183,715 153,715" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M153 715 l11 5 l0 -10 Z"/>
+<rect x="183" y="674.0" width="152" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="259.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">RX FIFO</text>
+<text x="259.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">임시 저장</text>
+<polyline points="191,682 191,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="197,682 197,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="321,682 321,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="327,682 327,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="694,715 335,715" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M335 715 l11 5 l0 -10 Z"/>
+<text x="514.5" y="707" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">pl_data[127:0]</text>
+<polyline points="694,746 335,746" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M335 746 l11 5 l0 -10 Z"/>
+<text x="514.5" y="738" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">pl_stream[7:0]</text>
+<rect x="694" y="682.0" width="138" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="763.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">DEMUX</text>
+<text x="763.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">Stream ID</text>
+<polyline points="863,715 832,715" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M832 715 l11 5 l0 -10 Z"/>
+<rect x="863" y="682.0" width="164" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="945.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">CRC · Seq</text>
+<text x="945.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">검사 / 분리</text>
+<polyline points="1060,715 1027,715" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M1027 715 l11 5 l0 -10 Z"/>
+<rect x="1060" y="674.0" width="142" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="1131.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">RX FIFO</text>
+<text x="1131.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">W · R</text>
+<polyline points="1068,682 1068,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="1074,682 1074,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="1188,682 1188,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="1194,682 1194,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="1543,715 1202,715" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M1202 715 l11 5 l0 -10 Z"/>
+<text x="1372.5" y="707" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">pl_data[127:0]</text>
+<polyline points="1543,732 1516,732 1516,816 1131,816 1131,756" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1131 756 l-5 11 l10 0 Z"/>
+<text x="1350" y="808" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">pl_valid</text>
+<polyline points="761,748 761,816 256,816 256,756" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M256 756 l-5 11 l10 0 Z"/>
+<text x="514" y="807" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">pl_valid</text>
+<rect x="44" y="852.0" width="288" height="66" rx="6" fill="#ffffff" stroke="#a24a10" stroke-width="2"/>
+<text x="188.0" y="882" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">Commit / Drop</text>
+<text x="188.0" y="905" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">마지막 beat 다음 ↑lclk</text>
+<polyline points="855,869 788,869 788,885 332,885" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M332 885 l11 5 l0 -10 Z"/>
+<text x="514" y="876" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">pl_flit_cancel</text>
+<polyline points="99,852 99,748" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M99 748 l-5 11 l10 0 Z"/>
+<rect x="855" y="814.0" width="177" height="66" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="943.5" y="844" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Retry FSM</text>
+<text x="943.5" y="867" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">ACK / NAK</text>
+<polyline points="947,748 947,814" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M947 814 l5 -11 l-10 0 Z"/>
+<polyline points="1032,870 1070,870" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1070 870 l-11 -5 l0 10 Z"/>
+<rect x="1070" y="850.0" width="130" height="40" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="1135.0" y="876" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">TX Retry</text>
+<text x="952" y="922" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">수신 데이터에는 반대 방향 ready가 없음</text>
+<text x="1366" y="876" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">↑ lclk_A  ·  WR</text>
+<text x="514" y="939" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">취소된 Flit은 소비 금지</text>
+<rect x="44" y="1043.0" width="288" height="80" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="188.0" y="1080" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Protocol FSM</text>
+<text x="188.0" y="1103" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">FDI state · RX ready</text>
+<rect x="44" y="1153.0" width="288" height="68" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="188.0" y="1184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">CFG RX / TX</text>
+<text x="188.0" y="1207" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">register access</text>
+<rect x="694" y="1043.0" width="508" height="80" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="948.0" y="1080" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Adapter LSM  /  Capability Exchange</text>
+<text x="948.0" y="1103" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">FDI ↔ RDI 상태 관리 · SB packet router</text>
+<rect x="694" y="1153.0" width="508" height="68" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="948.0" y="1184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">CFG Router  /  Credit counters</text>
+<text x="948.0" y="1207" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">Local CSR  ·  remote message  ·  arbitration</text>
+<polyline points="332,1083 694,1083" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M694 1083 l-11 -5 l0 10 Z"/>
+<text x="513.0" y="1075" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">FDI state  ↔  02</text>
+<polyline points="694,1111 332,1111" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M332 1111 l11 5 l0 -10 Z"/>
+<polyline points="332,1174 694,1174" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M694 1174 l-11 -5 l0 10 Z"/>
+<text x="513.0" y="1166" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="17" font-weight="700">lp_cfg + vld</text>
+<polyline points="694,1210 332,1210" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M332 1210 l11 5 l0 -10 Z"/>
+<text x="513.0" y="1202" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="17" font-weight="700">pl_cfg + vld</text>
+<polyline points="948,1123 948,1153" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M948 1153 l5 -11 l-10 0 Z"/>
+<polyline points="982,1153 982,1123" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M982 1123 l-5 11 l10 0 Z"/>
+<polyline points="1202,1083 1550,1083" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1550 1083 l-11 -5 l0 10 Z"/>
+<text x="1376.0" y="1075" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">lp_cfg + vld</text>
+<polyline points="1550,1187 1202,1187" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1202 1187 l11 5 l0 -10 Z"/>
+<text x="1376.0" y="1179" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">pl_cfg + vld</text>
+<rect x="24" y="1270" width="2010" height="760" rx="9" fill="white" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="24" y="1270" width="2010" height="45" rx="6" fill="#143247" stroke="#143247" stroke-width="2"/>
+<text x="1029.0" y="1300" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">02    /    DIE A      •      FDI 와 RDI의 독립 제어 포트     /     위 데이터 경로와 같은 단자명</text>
+<rect x="46" y="1340" width="270" height="654" rx="9" fill="#f0f6fa" stroke="#b5c8d1" stroke-width="2"/>
+<text x="181.0" y="1381" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">Protocol FSM</text>
+<rect x="835" y="1340" width="350" height="654" rx="9" fill="#f0f6fa" stroke="#b5c8d1" stroke-width="2"/>
+<text x="1010.0" y="1381" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">Adapter LSM</text>
+<rect x="1704" y="1340" width="305" height="654" rx="9" fill="#f0f6fa" stroke="#b5c8d1" stroke-width="2"/>
+<text x="1856.5" y="1381" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">PHY  /  LTSM</text>
+<text x="575.5" y="1378" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="21" font-weight="700">FDI  •  lclk_A</text>
+<polyline points="316,1428 835,1428" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M835 1428 l-11 -5 l0 10 Z"/>
+<text x="575.5" y="1420" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_state_req[3:0]  ·  lp_linkerror</text>
+<polyline points="835,1464 316,1464" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M316 1464 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1456" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_state_sts[3:0]  ·  pl_inband_pres</text>
+<polyline points="316,1517 835,1517" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M835 1517 l-11 -5 l0 10 Z"/>
+<text x="575.5" y="1509" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_stallack</text>
+<polyline points="835,1553 316,1553" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M316 1553 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1545" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_stallreq</text>
+<polyline points="316,1606 835,1606" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M835 1606 l-11 -5 l0 10 Z"/>
+<text x="575.5" y="1598" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_rx_active_sts</text>
+<polyline points="835,1642 316,1642" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M316 1642 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1634" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_rx_active_req</text>
+<polyline points="316,1695 835,1695" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M835 1695 l-11 -5 l0 10 Z"/>
+<text x="575.5" y="1687" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_clk_ack</text>
+<polyline points="835,1731 316,1731" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M316 1731 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1723" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_clk_req</text>
+<polyline points="316,1784 835,1784" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M835 1784 l-11 -5 l0 10 Z"/>
+<text x="575.5" y="1776" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_wake_req</text>
+<polyline points="835,1820 316,1820" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M316 1820 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1812" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_wake_ack</text>
+<polyline points="316,1873 835,1873" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M835 1873 l-11 -5 l0 10 Z"/>
+<text x="575.5" y="1865" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">lp_cfg[NC−1:0]  ·  lp_cfg_vld  ·  lp_cfg_crd</text>
+<polyline points="835,1909 316,1909" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M316 1909 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1901" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">pl_cfg[NC−1:0]  ·  pl_cfg_vld  ·  pl_cfg_crd</text>
+<polyline points="835,1964 316,1964" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M316 1964 l11 5 l0 -10 Z"/>
+<text x="575.5" y="1956" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">pl_protocol[3:0]  ·  pl_protocol_flitfmt[3:0]  ·  pl_protocol_vld</text>
+<text x="1444.5" y="1378" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="21" font-weight="700">RDI  •  lclk_A</text>
+<polyline points="1185,1428 1704,1428" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1704 1428 l-11 -5 l0 10 Z"/>
+<text x="1444.5" y="1420" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_state_req[3:0]  ·  lp_linkerror</text>
+<polyline points="1704,1464 1185,1464" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1185 1464 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1456" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_state_sts[3:0]  ·  pl_inband_pres</text>
+<polyline points="1185,1517 1704,1517" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1704 1517 l-11 -5 l0 10 Z"/>
+<text x="1444.5" y="1509" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_stallack</text>
+<polyline points="1704,1553 1185,1553" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1185 1553 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1545" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_stallreq</text>
+<polyline points="1704,1642 1185,1642" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M1185 1642 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1634" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_speedmode[2:0]  ·  pl_lnk_cfg[2:0]</text>
+<polyline points="1185,1695 1704,1695" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M1704 1695 l-11 -5 l0 10 Z"/>
+<text x="1444.5" y="1687" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_clk_ack</text>
+<polyline points="1704,1731 1185,1731" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M1185 1731 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1723" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_clk_req</text>
+<polyline points="1185,1784 1704,1784" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M1704 1784 l-11 -5 l0 10 Z"/>
+<text x="1444.5" y="1776" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_wake_req</text>
+<polyline points="1704,1820 1185,1820" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M1185 1820 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1812" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_wake_ack</text>
+<polyline points="1185,1873 1704,1873" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1704 1873 l-11 -5 l0 10 Z"/>
+<text x="1444.5" y="1865" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">lp_cfg[NC−1:0]  ·  lp_cfg_vld  ·  lp_cfg_crd</text>
+<polyline points="1704,1909 1185,1909" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1185 1909 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1901" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">pl_cfg[NC−1:0]  ·  pl_cfg_vld  ·  pl_cfg_crd</text>
+<polyline points="1704,1964 1185,1964" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M1185 1964 l11 5 l0 -10 Z"/>
+<text x="1444.5" y="1956" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">pl_error  ·  pl_cerror  ·  pl_nferror  ·  pl_trainerror</text>
+<text x="181" y="1450" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">상태 요청</text>
+<text x="1010" y="1450" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">FDI FSM  ↔  RDI FSM</text>
+<text x="1856" y="1450" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">링크 훈련 · 상태 보고</text>
+<text x="181" y="1539" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">신규 Flit 정지</text>
+<text x="1010" y="1539" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">진행 중인 Flit 완료</text>
+<text x="1856" y="1539" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">정지 요청</text>
+<text x="181" y="1628" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">수신 준비 응답</text>
+<text x="1010" y="1628" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">RX 활성화  /  링크 정보</text>
+<text x="1856" y="1628" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">속도 · 폭 보고</text>
+<text x="181" y="1717" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">ICG 열기 → ACK</text>
+<text x="1010" y="1717" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">Clock request / ACK</text>
+<text x="1856" y="1717" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">상위 클록 요청</text>
+<text x="181" y="1806" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">하위 클록 기동</text>
+<text x="1010" y="1806" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">Wake request / ACK</text>
+<text x="1856" y="1806" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">ICG 열기 → ACK</text>
+<text x="181" y="1895" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">CFG · credit</text>
+<text x="1010" y="1895" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">방향별 credit counter</text>
+<text x="1856" y="1895" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">SB packet FIFO</text>
+<text x="181" y="1963" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">협상 결과 수신</text>
+<text x="1010" y="1963" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">협상 결과  /  오류 처리</text>
+<text x="1856" y="1963" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">PHY 오류 보고</text>
+<rect x="5050" y="154" width="326" height="1088" rx="9" fill="#fff" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="5050" y="154" width="326" height="45" rx="6" fill="#143247" stroke="#143247" stroke-width="2"/>
+<text x="5213.0" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">PROTOCOL  B</text>
+<rect x="4732" y="154" width="308" height="1088" rx="9" fill="#ecf3f8" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="4732" y="154" width="308" height="45" rx="6" fill="#23559d" stroke="#23559d" stroke-width="2"/>
+<text x="4886.0" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">FDI  B</text>
+<rect x="4182" y="154" width="540" height="1088" rx="9" fill="#fff" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="4182" y="154" width="540" height="45" rx="6" fill="#006c72" stroke="#006c72" stroke-width="2"/>
+<text x="4452.0" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">D2D ADAPTER  B</text>
+<rect x="3897" y="154" width="275" height="1088" rx="9" fill="#ecf3f8" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="3897" y="154" width="275" height="45" rx="6" fill="#a24a10" stroke="#a24a10" stroke-width="2"/>
+<text x="4034.5" y="184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">RDI  B</text>
+<text x="5213" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="22" font-weight="700">TX   /   송신</text>
+<text x="4452" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="21" font-weight="700">FLIT   /   생성 및 재전송</text>
+<text x="4886" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_B   ↑</text>
+<text x="4034" y="639" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_B   ↑</text>
+<rect x="5247" y="682.0" width="113" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="5303.5" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">Packet</text>
+<text x="5303.5" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">소스</text>
+<polyline points="5247,715 5217,715" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M5217 715 l11 5 l0 -10 Z"/>
+<rect x="5065" y="674.0" width="152" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="5141.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">TX FIFO</text>
+<text x="5141.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">head · Q</text>
+<polyline points="5209,682 5209,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5203,682 5203,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5079,682 5079,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5073,682 5073,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5065,715 4706,715" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4706 715 l11 5 l0 -10 Z"/>
+<text x="4885.5" y="707" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">lp_data[127:0]</text>
+<polyline points="5065,746 4706,746" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4706 746 l11 5 l0 -10 Z"/>
+<text x="4885.5" y="738" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">lp_stream[7:0]</text>
+<rect x="4568" y="674.0" width="138" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="4637.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">입력 FIFO</text>
+<text x="4637.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">W · R</text>
+<polyline points="4698,682 4698,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4692,682 4692,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4582,682 4582,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4576,682 4576,748" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4568,715 4537,715" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4537 715 l11 5 l0 -10 Z"/>
+<rect x="4373" y="682.0" width="164" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="4455.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">Flit 조립</text>
+<text x="4455.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">Seq · CRC</text>
+<polyline points="4373,715 4330,715" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4330 715 l11 5 l0 -10 Z"/>
+<rect x="4198" y="682.0" width="132" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="4264.0" y="712" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">TX MUX</text>
+<text x="4264.0" y="735" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">new / retry</text>
+<polyline points="4198,715 3857,715" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M3857 715 l11 5 l0 -10 Z"/>
+<text x="4027.5" y="707" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">lp_data[127:0]</text>
+<path d="M4852 807 H4816 A37 37 0 0 0 4816 881 H4852 Z" fill="#fff2e6" stroke="#a24a10" stroke-width="2.5"/>
+<text x="4821" y="851" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="24" font-weight="700">&amp;</text>
+<text x="4815" y="905" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="700">F.fire</text>
+<path d="M3995 807 H3959 A37 37 0 0 0 3959 881 H3995 Z" fill="#fff2e6" stroke="#a24a10" stroke-width="2.5"/>
+<text x="3964" y="851" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="24" font-weight="700">&amp;</text>
+<text x="3958" y="905" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="700">R.fire</text>
+<polyline points="5065,820 4852,820" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4852 820 l11 5 l0 -10 Z"/>
+<text x="4958.5" y="812" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_valid</text>
+<polyline points="5065,844 4852,844" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4852 844 l11 5 l0 -10 Z"/>
+<text x="4958.5" y="836" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_irdy</text>
+<polyline points="4706,908 5065,908" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5065 908 l-11 -5 l0 10 Z"/>
+<text x="4980" y="898" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">pl_trdy</text>
+<polyline points="4868,908 4868,868 4852,868" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4852 868 l11 5 l0 -10 Z"/>
+<circle cx="4868" cy="908" r="4.5" fill="#a24a10"/>
+<polyline points="4198,820 3995,820" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M3995 820 l11 5 l0 -10 Z"/>
+<text x="4096.5" y="812" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_valid</text>
+<polyline points="4198,844 3995,844" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M3995 844 l11 5 l0 -10 Z"/>
+<text x="4096.5" y="836" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">lp_irdy</text>
+<polyline points="3857,908 4198,908" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4198 908 l-11 -5 l0 10 Z"/>
+<text x="4113" y="898" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">pl_trdy</text>
+<polyline points="4011,908 4011,868 3995,868" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M3995 868 l11 5 l0 -10 Z"/>
+<circle cx="4011" cy="908" r="4.5" fill="#a24a10"/>
+<polyline points="4779,844 4639,844 4639,756" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4639 756 l-5 11 l10 0 Z"/>
+<text x="4739" y="834" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">WR</text>
+<polyline points="3922,844 3909,844 3909,779 4218,779 4218,799" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4218 799 l5 -11 l-10 0 Z"/>
+<text x="4050" y="772" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="700">R.fire → beat EN</text>
+<rect x="5065" y="795" width="286" height="134" rx="9" fill="#fff8f1" stroke="#a24a10" stroke-width="2"/>
+<text x="5208" y="826" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">TX control  ·  Q valid</text>
+<text x="5208" y="860" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">RD = F.fire</text>
+<text x="5208" y="897" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="17" font-weight="500">stall → head 유지</text>
+<polyline points="5149,795 5149,756" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5149 756 l-5 11 l10 0 Z"/>
+<rect x="4198" y="799" width="130" height="74" rx="9" fill="#fff8f1" stroke="#a24a10" stroke-width="2"/>
+<text x="4263" y="826" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">Beat FSM</text>
+<text x="4263" y="852" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="16" font-weight="500">MUX sel</text>
+<polyline points="4263,799 4263,748" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4263 748 l-5 11 l10 0 Z"/>
+<polyline points="4687,756 4687,908 4706,908" stroke="#a24a10" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="4641" y="899" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">!full</text>
+<polyline points="3857,908 3869,908 3869,732 3857,732" stroke="#a24a10" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<polyline points="4198,908 4218,908 4218,873" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4218 873 l-5 11 l10 0 Z"/>
+<rect x="4373" y="807.0" width="164" height="66" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4455.0" y="837" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Replay RAM</text>
+<text x="4455.0" y="860" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">ACK → free</text>
+<polyline points="4352,715 4352,777 4453,777 4453,807" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4453 807 l5 -11 l-10 0 Z"/>
+<circle cx="4352" cy="715" r="4.5" fill="#006c72"/>
+<polyline points="4373,840 4342,840 4342,760 4306,760 4306,748" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4306 748 l-5 11 l10 0 Z"/>
+<text x="4435" y="902" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">TX Retry → SEL</text>
+<text x="5213" y="959" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">↑ lclk_B   ·   F.fire</text>
+<text x="4452" y="942" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">R.fire → beat++   ·   stall 시 출력 유지</text>
+<text x="5213" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="22" font-weight="700">RX   /   수신</text>
+<text x="4452" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="21" font-weight="700">FLIT   /   검사 및 분배</text>
+<text x="4886" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_B   ↑</text>
+<text x="4034" y="230" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lclk_B   ↑</text>
+<rect x="5247" y="273.0" width="113" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="5303.5" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">Packet</text>
+<text x="5303.5" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">소비</text>
+<polyline points="5217,306 5247,306" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M5247 306 l-11 -5 l0 10 Z"/>
+<rect x="5065" y="265.0" width="152" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="5141.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">RX FIFO</text>
+<text x="5141.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">임시 저장</text>
+<polyline points="5209,273 5209,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5203,273 5203,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5079,273 5079,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="5073,273 5073,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4706,306 5065,306" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M5065 306 l-11 -5 l0 10 Z"/>
+<text x="4885.5" y="298" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">pl_data[127:0]</text>
+<polyline points="4706,337 5065,337" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M5065 337 l-11 -5 l0 10 Z"/>
+<text x="4885.5" y="329" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">pl_stream[7:0]</text>
+<rect x="4568" y="273.0" width="138" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="4637.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">DEMUX</text>
+<text x="4637.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">Stream ID</text>
+<polyline points="4537,306 4568,306" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4568 306 l-11 -5 l0 10 Z"/>
+<rect x="4373" y="273.0" width="164" height="66" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="4455.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">CRC · Seq</text>
+<text x="4455.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">검사 / 분리</text>
+<polyline points="4340,306 4373,306" stroke="#006c72" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4373 306 l-11 -5 l0 10 Z"/>
+<rect x="4198" y="265.0" width="142" height="82" rx="6" fill="#ffffff" stroke="#006c72" stroke-width="2"/>
+<text x="4269.0" y="303" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="19" font-weight="700">RX FIFO</text>
+<text x="4269.0" y="326" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">W · R</text>
+<polyline points="4332,273 4332,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4326,273 4326,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4212,273 4212,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="4206,273 4206,339" stroke="#006c72" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<polyline points="3857,306 4198,306" stroke="#006c72" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path fill="#006c72" d="M4198 306 l-11 -5 l0 10 Z"/>
+<text x="4027.5" y="298" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="20" font-weight="700">pl_data[127:0]</text>
+<polyline points="3857,323 3884,323 3884,407 4269,407 4269,347" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4269 347 l-5 11 l10 0 Z"/>
+<text x="4050" y="399" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">pl_valid</text>
+<polyline points="4639,339 4639,407 5144,407 5144,347" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5144 347 l-5 11 l10 0 Z"/>
+<text x="4886" y="398" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">pl_valid</text>
+<rect x="5068" y="443.0" width="288" height="66" rx="6" fill="#ffffff" stroke="#a24a10" stroke-width="2"/>
+<text x="5212.0" y="473" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">Commit / Drop</text>
+<text x="5212.0" y="496" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">마지막 beat 다음 ↑lclk</text>
+<polyline points="4545,460 4612,460 4612,476 5068,476" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5068 476 l-11 -5 l0 10 Z"/>
+<text x="4886" y="467" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">pl_flit_cancel</text>
+<polyline points="5301,443 5301,339" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5301 339 l-5 11 l10 0 Z"/>
+<rect x="4368" y="405.0" width="177" height="66" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4456.5" y="435" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Retry FSM</text>
+<text x="4456.5" y="458" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">ACK / NAK</text>
+<polyline points="4453,339 4453,405" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4453 405 l5 -11 l-10 0 Z"/>
+<polyline points="4368,461 4330,461" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4330 461 l11 5 l0 -10 Z"/>
+<rect x="4200" y="441.0" width="130" height="40" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4265.0" y="467" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">TX Retry</text>
+<text x="4448" y="513" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">수신 데이터에는 반대 방향 ready가 없음</text>
+<text x="4034" y="467" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">↑ lclk_B  ·  WR</text>
+<text x="4886" y="530" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">취소된 Flit은 소비 금지</text>
+<rect x="5068" y="1043.0" width="288" height="80" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="5212.0" y="1080" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Protocol FSM</text>
+<text x="5212.0" y="1103" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">FDI state · RX ready</text>
+<rect x="5068" y="1153.0" width="288" height="68" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="5212.0" y="1184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">CFG RX / TX</text>
+<text x="5212.0" y="1207" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">register access</text>
+<rect x="4198" y="1043.0" width="508" height="80" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4452.0" y="1080" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Adapter LSM  /  Capability Exchange</text>
+<text x="4452.0" y="1103" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">FDI ↔ RDI 상태 관리 · SB packet router</text>
+<rect x="4198" y="1153.0" width="508" height="68" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4452.0" y="1184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">CFG Router  /  Credit counters</text>
+<text x="4452.0" y="1207" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">Local CSR  ·  remote message  ·  arbitration</text>
+<polyline points="5068,1083 4706,1083" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4706 1083 l11 5 l0 -10 Z"/>
+<text x="4887.0" y="1075" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="17" font-weight="700">FDI state  ↔  02</text>
+<polyline points="4706,1111 5068,1111" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5068 1111 l-11 -5 l0 10 Z"/>
+<polyline points="5068,1174 4706,1174" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4706 1174 l11 5 l0 -10 Z"/>
+<text x="4887.0" y="1166" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="17" font-weight="700">lp_cfg + vld</text>
+<polyline points="4706,1210 5068,1210" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M5068 1210 l-11 -5 l0 10 Z"/>
+<text x="4887.0" y="1202" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="17" font-weight="700">pl_cfg + vld</text>
+<polyline points="4452,1123 4452,1153" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4452 1153 l5 -11 l-10 0 Z"/>
+<polyline points="4418,1153 4418,1123" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4418 1123 l-5 11 l10 0 Z"/>
+<polyline points="3850,1083 4198,1083" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4198 1083 l-11 -5 l0 10 Z"/>
+<text x="4024.0" y="1075" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">pl_cfg + vld</text>
+<polyline points="4198,1187 3850,1187" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M3850 1187 l11 5 l0 -10 Z"/>
+<text x="4024.0" y="1179" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">lp_cfg + vld</text>
+<rect x="3366" y="1270" width="2010" height="760" rx="9" fill="white" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="3366" y="1270" width="2010" height="45" rx="6" fill="#143247" stroke="#143247" stroke-width="2"/>
+<text x="4371.0" y="1300" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">02    /    DIE B      •      FDI 와 RDI의 독립 제어 포트     /     위 데이터 경로와 같은 단자명</text>
+<rect x="5084" y="1340" width="270" height="654" rx="9" fill="#f0f6fa" stroke="#b5c8d1" stroke-width="2"/>
+<text x="5219.0" y="1381" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">Protocol FSM</text>
+<rect x="4215" y="1340" width="350" height="654" rx="9" fill="#f0f6fa" stroke="#b5c8d1" stroke-width="2"/>
+<text x="4390.0" y="1381" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">Adapter LSM</text>
+<rect x="3391" y="1340" width="305" height="654" rx="9" fill="#f0f6fa" stroke="#b5c8d1" stroke-width="2"/>
+<text x="3543.5" y="1381" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">PHY  /  LTSM</text>
+<text x="4824.5" y="1378" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="21" font-weight="700">FDI  •  lclk_B</text>
+<polyline points="5084,1428 4565,1428" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4565 1428 l11 5 l0 -10 Z"/>
+<text x="4824.5" y="1420" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_state_req[3:0]  ·  lp_linkerror</text>
+<polyline points="4565,1464 5084,1464" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5084 1464 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1456" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_state_sts[3:0]  ·  pl_inband_pres</text>
+<polyline points="5084,1517 4565,1517" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4565 1517 l11 5 l0 -10 Z"/>
+<text x="4824.5" y="1509" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_stallack</text>
+<polyline points="4565,1553 5084,1553" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5084 1553 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1545" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_stallreq</text>
+<polyline points="5084,1606 4565,1606" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4565 1606 l11 5 l0 -10 Z"/>
+<text x="4824.5" y="1598" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_rx_active_sts</text>
+<polyline points="4565,1642 5084,1642" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M5084 1642 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1634" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_rx_active_req</text>
+<polyline points="5084,1695 4565,1695" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M4565 1695 l11 5 l0 -10 Z"/>
+<text x="4824.5" y="1687" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_clk_ack</text>
+<polyline points="4565,1731 5084,1731" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M5084 1731 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1723" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_clk_req</text>
+<polyline points="5084,1784 4565,1784" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M4565 1784 l11 5 l0 -10 Z"/>
+<text x="4824.5" y="1776" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_wake_req</text>
+<polyline points="4565,1820 5084,1820" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M5084 1820 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1812" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_wake_ack</text>
+<polyline points="5084,1873 4565,1873" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4565 1873 l11 5 l0 -10 Z"/>
+<text x="4824.5" y="1865" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">lp_cfg[NC−1:0]  ·  lp_cfg_vld  ·  lp_cfg_crd</text>
+<polyline points="4565,1909 5084,1909" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M5084 1909 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1901" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">pl_cfg[NC−1:0]  ·  pl_cfg_vld  ·  pl_cfg_crd</text>
+<polyline points="4565,1964 5084,1964" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M5084 1964 l-11 -5 l0 10 Z"/>
+<text x="4824.5" y="1956" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">pl_protocol[3:0]  ·  pl_protocol_flitfmt[3:0]  ·  pl_protocol_vld</text>
+<text x="3955.5" y="1378" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="21" font-weight="700">RDI  •  lclk_B</text>
+<polyline points="4215,1428 3696,1428" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M3696 1428 l11 5 l0 -10 Z"/>
+<text x="3955.5" y="1420" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_state_req[3:0]  ·  lp_linkerror</text>
+<polyline points="3696,1464 4215,1464" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4215 1464 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1456" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_state_sts[3:0]  ·  pl_inband_pres</text>
+<polyline points="4215,1517 3696,1517" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M3696 1517 l11 5 l0 -10 Z"/>
+<text x="3955.5" y="1509" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">lp_stallack</text>
+<polyline points="3696,1553 4215,1553" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4215 1553 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1545" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_stallreq</text>
+<polyline points="3696,1642 4215,1642" stroke="#a24a10" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#a24a10" d="M4215 1642 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1634" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="19" font-weight="700">pl_speedmode[2:0]  ·  pl_lnk_cfg[2:0]</text>
+<polyline points="4215,1695 3696,1695" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M3696 1695 l11 5 l0 -10 Z"/>
+<text x="3955.5" y="1687" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_clk_ack</text>
+<polyline points="3696,1731 4215,1731" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M4215 1731 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1723" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_clk_req</text>
+<polyline points="4215,1784 3696,1784" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M3696 1784 l11 5 l0 -10 Z"/>
+<text x="3955.5" y="1776" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">lp_wake_req</text>
+<polyline points="3696,1820 4215,1820" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M4215 1820 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1812" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">pl_wake_ack</text>
+<polyline points="4215,1873 3696,1873" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M3696 1873 l11 5 l0 -10 Z"/>
+<text x="3955.5" y="1865" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">lp_cfg[NC−1:0]  ·  lp_cfg_vld  ·  lp_cfg_crd</text>
+<polyline points="3696,1909 4215,1909" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4215 1909 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1901" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">pl_cfg[NC−1:0]  ·  pl_cfg_vld  ·  pl_cfg_crd</text>
+<polyline points="3696,1964 4215,1964" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4215 1964 l-11 -5 l0 10 Z"/>
+<text x="3955.5" y="1956" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="16" font-weight="700">pl_error  ·  pl_cerror  ·  pl_nferror  ·  pl_trainerror</text>
+<text x="5219" y="1450" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">상태 요청</text>
+<text x="4390" y="1450" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">FDI FSM  ↔  RDI FSM</text>
+<text x="3544" y="1450" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">링크 훈련 · 상태 보고</text>
+<text x="5219" y="1539" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">신규 Flit 정지</text>
+<text x="4390" y="1539" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">진행 중인 Flit 완료</text>
+<text x="3544" y="1539" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">정지 요청</text>
+<text x="5219" y="1628" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">수신 준비 응답</text>
+<text x="4390" y="1628" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">RX 활성화  /  링크 정보</text>
+<text x="3544" y="1628" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#a24a10" font-size="18" font-weight="700">속도 · 폭 보고</text>
+<text x="5219" y="1717" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">ICG 열기 → ACK</text>
+<text x="4390" y="1717" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">Clock request / ACK</text>
+<text x="3544" y="1717" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">상위 클록 요청</text>
+<text x="5219" y="1806" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">하위 클록 기동</text>
+<text x="4390" y="1806" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">Wake request / ACK</text>
+<text x="3544" y="1806" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">ICG 열기 → ACK</text>
+<text x="5219" y="1895" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">CFG · credit</text>
+<text x="4390" y="1895" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">방향별 credit counter</text>
+<text x="3544" y="1895" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">SB packet FIFO</text>
+<text x="5219" y="1963" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">협상 결과 수신</text>
+<text x="4390" y="1963" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">협상 결과  /  오류 처리</text>
+<text x="3544" y="1963" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="18" font-weight="700">PHY 오류 보고</text>
+<rect x="2060" y="1270" width="1280" height="760" rx="9" fill="white" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="2060" y="1270" width="1280" height="45" rx="6" fill="#006c72" stroke="#006c72" stroke-width="2"/>
+<text x="2700.0" y="1300" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">03    /    TX 수락과 RX 기록    •    각 다이 내부에서 독립 동작</text>
+<text x="2700" y="1364" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="26" font-weight="700">F.fire = FDI.lp_valid ∧ FDI.lp_irdy ∧ FDI.pl_trdy</text>
+<text x="2700" y="1410" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="26" font-weight="700">R.fire = RDI.lp_valid ∧ RDI.lp_irdy ∧ RDI.pl_trdy</text>
+<text x="2700" y="1454" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="20" font-weight="500">↑ lclk에서 판정    /    F.fire → Protocol FIFO RD + Adapter FIFO WR    /    R.fire → PHY FIFO WR</text>
+<rect x="2090" y="1484" width="280" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="2230.0" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">↑ lclk</text>
+<rect x="2374" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="2430.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">0</text>
+<rect x="2491" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="2547.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">1</text>
+<rect x="2608" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="2664.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">2</text>
+<rect x="2725" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="2781.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">3</text>
+<rect x="2842" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="2898.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">4</text>
+<rect x="2959" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="3015.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">5</text>
+<rect x="3076" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="3132.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">6</text>
+<rect x="3193" y="1484" width="113" height="49" rx="3" fill="#143247" stroke="white" stroke-width="2"/>
+<text x="3249.5" y="1516" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="21" font-weight="700">7</text>
+<rect x="2090" y="1537" width="280" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2230.0" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">FDI  valid ∧ irdy</text>
+<rect x="2374" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2430.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2491" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2547.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2608" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2664.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2725" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2781.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2842" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2898.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2959" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3015.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="3076" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3132.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="3193" y="1537" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3249.5" y="1569" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2090" y="1590" width="280" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2230.0" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">FDI  pl_trdy</text>
+<rect x="2374" y="1590" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2430.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2491" y="1590" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2547.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2608" y="1590" width="113" height="49" rx="3" fill="#fce6d4" stroke="white" stroke-width="2"/>
+<text x="2664.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">0</text>
+<rect x="2725" y="1590" width="113" height="49" rx="3" fill="#fce6d4" stroke="white" stroke-width="2"/>
+<text x="2781.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">0</text>
+<rect x="2842" y="1590" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2898.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2959" y="1590" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3015.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="3076" y="1590" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3132.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="3193" y="1590" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3249.5" y="1622" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2090" y="1643" width="280" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2230.0" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">FDI  FIFO WR</text>
+<rect x="2374" y="1643" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="2430.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">D0</text>
+<rect x="2491" y="1643" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="2547.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">D1</text>
+<rect x="2608" y="1643" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2664.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">—</text>
+<rect x="2725" y="1643" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2781.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">—</text>
+<rect x="2842" y="1643" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="2898.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">D2</text>
+<rect x="2959" y="1643" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="3015.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">D3</text>
+<rect x="3076" y="1643" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="3132.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">D4</text>
+<rect x="3193" y="1643" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="3249.5" y="1675" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">D5</text>
+<rect x="2090" y="1696" width="280" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2230.0" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">RDI  pl_trdy</text>
+<rect x="2374" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2430.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2491" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2547.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2608" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2664.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2725" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2781.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2842" y="1696" width="113" height="49" rx="3" fill="#fce6d4" stroke="white" stroke-width="2"/>
+<text x="2898.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">0</text>
+<rect x="2959" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3015.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="3076" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3132.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="3193" y="1696" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="3249.5" y="1728" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">1</text>
+<rect x="2090" y="1749" width="280" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2230.0" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">RDI  FIFO WR</text>
+<rect x="2374" y="1749" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2430.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">—</text>
+<rect x="2491" y="1749" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2547.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">—</text>
+<rect x="2608" y="1749" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="2664.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">B0</text>
+<rect x="2725" y="1749" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="2781.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">B1</text>
+<rect x="2842" y="1749" width="113" height="49" rx="3" fill="#eef3f7" stroke="white" stroke-width="2"/>
+<text x="2898.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">—</text>
+<rect x="2959" y="1749" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="3015.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">B2</text>
+<rect x="3076" y="1749" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="3132.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">B3</text>
+<rect x="3193" y="1749" width="113" height="49" rx="3" fill="#ddf3ef" stroke="white" stroke-width="2"/>
+<text x="3249.5" y="1781" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">B4</text>
+<text x="2700" y="1844" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="700">예시 파형   •   D = FDI 입력   /   B = 포맷 후 RDI 출력   /   — = 기록 없음</text>
+<text x="2700" y="1884" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="19" font-weight="500">두 FIFO 사이의 지연은 구현 예다. 전송 중인 Flit의 valid·irdy는 유지하고 trdy가 0이면 대기한다.</text>
+<text x="2700" y="1937" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#006c72" font-size="22" font-weight="700">RX   /   RDI.pl_valid → Adapter RX WR     •     FDI.pl_valid → Protocol 임시 WR</text>
+<text x="2700" y="1980" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="19" font-weight="500">Standard 256 B에서 취소 기능 사용 시 마지막 beat 다음 사이클에 pl_flit_cancel을 확인한다.</text>
+<g transform="translate(1500 817)">
+<rect xmlns="http://www.w3.org/2000/svg" x="28" y="1262" width="2344" height="45" fill="#143247" stroke="#143247" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1200" y="1293" fill="white" font-size="23" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">레인 k 확대    /    FIFO에서 꺼낸 8비트가 두 개의 수신 DFF에 도달하는 경로</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="50" y="1363" width="212" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="156.0" y="1391" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">4:1 MUX</text>
+<text xmlns="http://www.w3.org/2000/svg" x="156.0" y="1414" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">b0 · b2 · b4 · b6</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="262,1394 328,1394" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="328,1394 318,1389 318,1399" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="328" y="1363" width="125" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="390.5" y="1391" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DFF</text>
+<text xmlns="http://www.w3.org/2000/svg" x="390.5" y="1414" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">retime</text>
+<rect xmlns="http://www.w3.org/2000/svg" x="50" y="1471" width="212" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="156.0" y="1499" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">4:1 MUX</text>
+<text xmlns="http://www.w3.org/2000/svg" x="156.0" y="1522" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">b1 · b3 · b5 · b7</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="262,1502 328,1502" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="328,1502 318,1497 318,1507" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="328" y="1471" width="125" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="390.5" y="1499" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DFF</text>
+<text xmlns="http://www.w3.org/2000/svg" x="390.5" y="1522" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">retime</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="453,1394 492,1394 492,1431 535,1431" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="535,1431 525,1426 525,1436" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="453,1502 492,1502 492,1465 535,1465" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="535,1465 525,1460 525,1470" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="535" y="1417" width="132" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="601.0" y="1445" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">2:1 MUX</text>
+<text xmlns="http://www.w3.org/2000/svg" x="601.0" y="1468" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DDR</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="667,1448 720,1448" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="720,1448 710,1443 710,1453" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="720" y="1417" width="139" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="789.5" y="1445" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Pre-driver</text>
+<text xmlns="http://www.w3.org/2000/svg" x="789.5" y="1468" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">OE / Z code</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="859,1448 889,1448 889,1385 925,1385" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="925,1385 915,1380 915,1390" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="925" y="1354" width="131" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="990.5" y="1382" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">VCCIO · PU</text>
+<text xmlns="http://www.w3.org/2000/svg" x="990.5" y="1405" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">switch + Rs</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1056,1385 1089,1385 1089,1448" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="859,1448 889,1448 889,1511 925,1511" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="925,1511 915,1506 915,1516" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="925" y="1480" width="131" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="990.5" y="1508" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">GND · PD</text>
+<text xmlns="http://www.w3.org/2000/svg" x="990.5" y="1531" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">switch + Rs</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1056,1511 1089,1511 1089,1448" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="889" cy="1448" r="4" fill="#006c72" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1089" cy="1448" r="4" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1089,1448 1352,1448" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1352,1448 1342,1443 1342,1453" fill="#006c72" />
+<text xmlns="http://www.w3.org/2000/svg" x="1220" y="1430" fill="#006c72" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">TXDATA[k] → RXDATA[k]</text>
+<polygon xmlns="http://www.w3.org/2000/svg" points="1352,1429 1391,1448 1352,1467" fill="white" stroke="#006c72" stroke-width="2.5" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1352,1459 1316,1459 1316,1498" fill="none" stroke="#a24a10" stroke-width="2.6" stroke-linejoin="round" />
+<text xmlns="http://www.w3.org/2000/svg" x="1316" y="1521" fill="#a24a10" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Vref</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1391,1448 1460,1448 1460,1388 1542,1388" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1542,1388 1532,1383 1532,1393" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1542" y="1357" width="147" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1615.5" y="1385" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DFF</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1615.5" y="1408" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">↑ even</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1689,1388 1772,1388 1772,1428.0 1830,1428.0" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1830,1428.0 1820,1423.0 1820,1433.0" fill="#006c72" />
+<polyline xmlns="http://www.w3.org/2000/svg" points="1391,1448 1460,1448 1460,1508 1542,1508" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1542,1508 1532,1503 1532,1513" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1542" y="1477" width="147" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1615.5" y="1505" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">DFF</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1615.5" y="1528" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">↓ odd</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1689,1508 1772,1508 1772,1468.0 1830,1468.0" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1830,1468.0 1820,1463.0 1820,1473.0" fill="#006c72" />
+<circle xmlns="http://www.w3.org/2000/svg" cx="1460" cy="1448" r="4" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="1830" y="1417" width="191" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="1925.5" y="1445" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">4쌍 재조립</text>
+<text xmlns="http://www.w3.org/2000/svg" x="1925.5" y="1468" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">8-bit byte[k]</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="2021,1448 2101,1448" fill="none" stroke="#006c72" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="2101,1448 2091,1443 2091,1453" fill="#006c72" />
+<rect xmlns="http://www.w3.org/2000/svg" x="2101" y="1417" width="219" height="62" fill="#fff" stroke="#006c72" rx="6" stroke-width="1.6" />
+<text xmlns="http://www.w3.org/2000/svg" x="2210.5" y="1445" fill="#006c72" font-size="18" font-weight="700" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">Rx FIFO</text>
+<text xmlns="http://www.w3.org/2000/svg" x="2210.5" y="1468" fill="#143247" font-size="16" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">x16 레인 word 기록</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="605,1592 605,1479" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="605,1479 600,1489 610,1489" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="605" y="1617" fill="#7145ad" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">4 GHz TX select</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1593,1592 1593,1539" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1593,1539 1588,1549 1598,1549" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1593" y="1617" fill="#7145ad" font-size="17" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCK ↓</text>
+<polyline xmlns="http://www.w3.org/2000/svg" points="1510,1456 1575,1456 1575,1419" fill="none" stroke="#7145ad" stroke-width="2.6" stroke-linejoin="round" />
+<polygon xmlns="http://www.w3.org/2000/svg" points="1575,1419 1570,1429 1580,1429" fill="#7145ad" />
+<text xmlns="http://www.w3.org/2000/svg" x="1520" y="1443" fill="#7145ad" font-size="15" font-weight="500" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, sans-serif">RXCK ↑</text>
+</g>
+<rect x="24" y="2078" width="1460" height="390" rx="9" fill="white" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="24" y="2078" width="1460" height="45" rx="6" fill="#7145ad" stroke="#7145ad" stroke-width="2"/>
+<text x="754.0" y="2108" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">04    /    로컬 클록과 FIFO 경계    •    DIE A / B 공통</text>
+<rect x="3915" y="2078" width="1460" height="390" rx="9" fill="white" stroke="#b5c8d1" stroke-width="2"/>
+<rect x="3915" y="2078" width="1460" height="45" rx="6" fill="#23559d" stroke="#23559d" stroke-width="2"/>
+<text x="4645.0" y="2108" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="22" font-weight="700">05    /    초기화 순서    •    정상 경로</text>
+<rect x="54" y="2172.0" width="162" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="135.0" y="2202" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">Local PLL</text>
+<text x="135.0" y="2225" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">lclk_A 또는 B</text>
+<polyline points="216,2205 356,2205" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M356 2205 l-11 -5 l0 10 Z"/>
+<text x="286.0" y="2197" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">lclk</text>
+<rect x="356" y="2172.0" width="180" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="446.0" y="2202" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">ICG</text>
+<text x="446.0" y="2225" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">EN 래치</text>
+<polyline points="536,2205 716,2205" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M716 2205 l-11 -5 l0 10 Z"/>
+<text x="626.0" y="2197" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">gclk</text>
+<rect x="716" y="2172.0" width="295" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="863.5" y="2202" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">Interface DFF</text>
+<text x="863.5" y="2225" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">FDI · RDI 상태 / 데이터</text>
+<rect x="1080" y="2172.0" width="362" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="1261.0" y="2202" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">FIFO 포인터</text>
+<text x="1261.0" y="2225" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">TX WR · RX RD   /   lclk</text>
+<polyline points="622,2205 622,2152 1261,2152 1261,2172" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M1261 2172 l5 -11 l-10 0 Z"/>
+<circle cx="622" cy="2205" r="4.5" fill="#7145ad"/>
+<rect x="56" y="2295.0" width="253" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="182.5" y="2325" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">Always-on 제어</text>
+<text x="182.5" y="2348" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">비동기 요청 동기화</text>
+<polyline points="309,2328 446,2328 446,2238" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M446 2238 l-5 11 l10 0 Z"/>
+<text x="492" y="2356" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="18" font-weight="700">EN · ACK 제어</text>
+<rect x="718" y="2295.0" width="292" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="864.0" y="2325" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">TXCK  /  RXCK</text>
+<text x="864.0" y="2348" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">전달 클록 · 위상 정렬</text>
+<polyline points="1010,2328 1080,2328" stroke="#7145ad" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#7145ad" d="M1080 2328 l-11 -5 l0 10 Z"/>
+<rect x="1080" y="2295.0" width="362" height="66" rx="6" fill="#ffffff" stroke="#7145ad" stroke-width="2"/>
+<text x="1261.0" y="2325" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#7145ad" font-size="19" font-weight="700">PHY FIFO 반대 포트</text>
+<text x="1261.0" y="2348" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="16" font-weight="500">TX RD · RX WR   /   word clock</text>
+<text x="754" y="2424" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="21" font-weight="500">클록 도메인이 다르면 CDC가 필요하다. ICG·FIFO 깊이와 포인터 동기화 방식은 구현에 따라 달라진다.</text>
+<rect x="3948" y="2152.0" width="312" height="52" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4104.0" y="2184" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">PHY LTSM</text>
+<polyline points="4260,2178 4352,2178" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4352 2178 l-11 -5 l0 10 Z"/>
+<text x="4840" y="2186" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">SBINIT → MBINIT → MBTRAIN → LINKINIT</text>
+<polyline points="4104,2204 4104,2230" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4104 2230 l5 -11 l-10 0 Z"/>
+<rect x="3948" y="2230.0" width="312" height="52" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4104.0" y="2262" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">RDI Active</text>
+<polyline points="4260,2256 4352,2256" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4352 2256 l-11 -5 l0 10 Z"/>
+<text x="4840" y="2264" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">pl_inband_pres 확인 후 Adapter와 PHY 상태 전환</text>
+<polyline points="4104,2282 4104,2308" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4104 2308 l5 -11 l-10 0 Z"/>
+<rect x="3948" y="2308.0" width="312" height="52" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4104.0" y="2340" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">Adapter 협상</text>
+<polyline points="4260,2334 4352,2334" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4352 2334 l-11 -5 l0 10 Z"/>
+<text x="4840" y="2342" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">Sideband로 프로토콜 · Flit 형식 · Retry 조건 결정</text>
+<polyline points="4104,2360 4104,2386" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4104 2386 l5 -11 l-10 0 Z"/>
+<rect x="3948" y="2386.0" width="312" height="52" rx="6" fill="#ffffff" stroke="#23559d" stroke-width="2"/>
+<text x="4104.0" y="2418" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#23559d" font-size="19" font-weight="700">FDI Active</text>
+<polyline points="4260,2412 4352,2412" stroke="#23559d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+<path fill="#23559d" d="M4352 2412 l-11 -5 l0 10 Z"/>
+<text x="4840" y="2420" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#143247" font-size="23" font-weight="700">수신 준비 및 상태 핸드셰이크 완료 후 상위 데이터 전송</text>
+<rect x="24" y="2493" width="5351" height="86" rx="9" fill="#143247" stroke="#143247" stroke-width="2"/>
+<text x="2700" y="2528" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="white" font-size="23" font-weight="700">UCIe Rev 2.0 v1.0    /    §3 Adapter   •   §4 Logical PHY   •   §5 Electrical   •   §7 Sideband   •   §10 표 10-1 RDI / 표 10-3 FDI   •   §10.1.4 / §10.2.4–5</text>
+<text x="2700" y="2562" text-anchor="middle" font-family="Arial, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif" fill="#c3e4ec" font-size="21" font-weight="500">● 접속점   /   같은 이름은 해당 다이·인터페이스 안에서 연결   /   ¹ 역스크램블 포함   /   내부 회로는 구현 예   /   Retimer · DLLP · 관리 전용 핀 등 생략   /   cfg_crd는 반대 방향 패킷의 credit 반환</text>
+</svg>
