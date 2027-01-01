@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1370" viewBox="0 0 1480 1370"><title>UCIe 2.0 송수신과 링크 제어</title><rect width="1480" height="1370" fill="#f7fafb"/><g font-family="Arial,Apple SD Gothic Neo,sans-serif" fill="#153745">
+<text x="46" y="62" font-size="38" font-weight="700" fill="#153745">UCIe 2.0   |   Mainband · Sideband Tx/Rx</text>
+<text x="48" y="99" font-size="21" font-weight="400" fill="#153745">2D / 2.5D 단일 모듈   ·   왼쪽 Die A, 오른쪽 Die B   ·   청록색은 2.0 규격에서 확인한 동작 조건</text>
+<rect x="40" y="130" width="1400" height="48" rx="10" fill="#153745" stroke="#153745"/>
+<text x="60" y="163" font-size="25" font-weight="700" fill="white">MAINBAND</text>
+<text x="340" y="162" font-size="18" font-weight="400" fill="#d2e8ef">Die A 송신기   →   패키지 채널   →   Die B 수신기</text>
+<rect x="48" y="192" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="219" font-size="20" font-weight="700" fill="#124b62">Data Tx</text>
+<text x="61" y="245" font-size="17" font-weight="400" fill="#153745">바이트 배치 → 스크램블 → 직렬화 → 드라이버</text>
+<text x="61" y="269" font-size="16" font-weight="400" fill="#00746b">고속 Tx 레인별 deskew · 24·32 GT/s Tx EQ 필수</text>
+<text x="528" y="247" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="578" y="192" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="219" font-size="20" font-weight="700" fill="#124b62">Data × N</text>
+<text x="591" y="245" font-size="17" font-weight="400" fill="#153745">레인마다 한 바이트를 bit 0부터 전송</text>
+<text x="591" y="269" font-size="16" font-weight="400" fill="#00746b">UCIe-S x16/x8 · UCIe-A x64/x32</text>
+<text x="915" y="247" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="965" y="192" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="219" font-size="20" font-weight="700" fill="#124b62">Data Rx</text>
+<text x="978" y="245" font-size="17" font-weight="400" fill="#153745">입력단 → 샘플러 → 정렬·역스크램블 → RDI</text>
+<text x="978" y="269" font-size="16" font-weight="400" fill="#00746b">24·32 GT/s Rx EQ 선택 · UCIe-S 종단은 채널별 결정</text>
+<rect x="48" y="293" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="320" font-size="20" font-weight="700" fill="#124b62">Clock Tx</text>
+<text x="61" y="346" font-size="17" font-weight="400" fill="#153745">위상 조정 → 클록 드라이버</text>
+<text x="61" y="370" font-size="16" font-weight="400" fill="#00746b">24·32 GT/s: 차동 또는 직교 위상 협상</text>
+<text x="528" y="348" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="578" y="293" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="320" font-size="20" font-weight="700" fill="#124b62">Forwarded Clock × 2</text>
+<text x="591" y="346" font-size="17" font-weight="400" fill="#153745">Data·Valid와 함께 전달</text>
+<text x="591" y="370" font-size="16" font-weight="400" fill="#00746b">협상된 free-running 또는 strobe</text>
+<text x="915" y="348" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="965" y="293" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="320" font-size="20" font-weight="700" fill="#124b62">Clock Rx</text>
+<text x="978" y="346" font-size="17" font-weight="400" fill="#153745">수신 클록 → Data·Valid 샘플러에 분배</text>
+<text x="978" y="370" font-size="16" font-weight="400" fill="#00746b">필요시 Rx deskew와 내부 샘플링 위상 생성</text>
+<rect x="48" y="394" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="421" font-size="20" font-weight="700" fill="#124b62">Valid Tx</text>
+<text x="61" y="447" font-size="17" font-weight="400" fill="#153745">8 UI 프레임 생성</text>
+<text x="61" y="471" font-size="16" font-weight="400" fill="#00746b">일반 유효 전송: 처음 4 UI High, 다음 4 UI Low</text>
+<text x="528" y="449" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="578" y="394" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="421" font-size="20" font-weight="700" fill="#124b62">Valid × 1</text>
+<text x="591" y="447" font-size="17" font-weight="400" fill="#153745">데이터 프레임 경계 전달</text>
+<text x="591" y="471" font-size="16" font-weight="400" fill="#00746b">Retimer 구성은 credit 반환도 인코딩</text>
+<text x="915" y="449" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="965" y="394" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="421" font-size="20" font-weight="700" fill="#124b62">Valid Rx</text>
+<text x="978" y="447" font-size="17" font-weight="400" fill="#153745">샘플링 → 프레임 판정 → 데이터 수락</text>
+<text x="978" y="471" font-size="16" font-weight="400" fill="#00746b">프레이밍 오류 검출 시 PHY 재훈련</text>
+<rect x="48" y="495" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="522" font-size="20" font-weight="700" fill="#124b62">Track Tx</text>
+<text x="61" y="548" font-size="17" font-weight="400" fill="#153745">B의 요청에 따라 클록 정렬 패턴 송신</text>
+<text x="61" y="572" font-size="16" font-weight="400" fill="#00746b">패턴 시작·종료는 Sideband로 조정</text>
+<text x="528" y="550" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="578" y="495" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="522" font-size="20" font-weight="700" fill="#124b62">Track × 1</text>
+<text x="591" y="548" font-size="17" font-weight="400" fill="#153745">Forwarded Clock과 함께 전달</text>
+<text x="591" y="572" font-size="16" font-weight="400" fill="#00746b">ACTIVE에서 주기적으로 사용 가능</text>
+<text x="915" y="550" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="965" y="495" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="522" font-size="20" font-weight="700" fill="#124b62">Track Rx</text>
+<text x="978" y="548" font-size="17" font-weight="400" fill="#153745">상대 지연 변화 관측 → 로컬 Rx 재보정</text>
+<text x="978" y="572" font-size="16" font-weight="400" fill="#00746b">보정 중에도 유효한 Mainband 데이터는 계속 수신</text>
+<rect x="40" y="612" width="1400" height="48" rx="10" fill="#153745" stroke="#153745"/>
+<text x="60" y="645" font-size="25" font-weight="700" fill="white">SIDEBAND</text>
+<text x="340" y="644" font-size="18" font-weight="400" fill="#d2e8ef">Die A 송신기   →   전용 Data·Clock 한 쌍   →   Die B 수신기</text>
+<rect x="48" y="674" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="701" font-size="20" font-weight="700" fill="#124b62">SB Data Tx</text>
+<text x="61" y="727" font-size="17" font-weight="400" fill="#153745">메시지 선택 → 64비트 단위 직렬화</text>
+<text x="61" y="751" font-size="16" font-weight="400" fill="#00746b">32비트 데이터는 상위 32비트를 0으로 채움</text>
+<text x="528" y="729" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="578" y="674" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="701" font-size="20" font-weight="700" fill="#124b62">SB Data × 1</text>
+<text x="591" y="727" font-size="17" font-weight="400" fill="#153745">헤더, 필요시 데이터 패킷 전송</text>
+<text x="591" y="751" font-size="16" font-weight="400" fill="#00746b">일반 모드: 패킷 사이 최소 32 UI Low</text>
+<text x="915" y="729" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="965" y="674" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="701" font-size="20" font-weight="700" fill="#124b62">SB Data Rx</text>
+<text x="978" y="727" font-size="17" font-weight="400" fill="#153745">비트 수집 → 헤더 해석 → 훈련·설정·관리</text>
+<text x="978" y="751" font-size="16" font-weight="400" fill="#00746b">PMO 협상 후에는 64 UI 패킷 연속 수신 가능</text>
+<rect x="48" y="775" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="802" font-size="20" font-weight="700" fill="#124b62">SB Clock Tx</text>
+<text x="61" y="828" font-size="17" font-weight="400" fill="#153745">800 MHz 소스 → 전송 구간에 클록 구동</text>
+<text x="61" y="852" font-size="16" font-weight="400" fill="#00746b">대기 중 Tx는 Low, Rx는 활성</text>
+<text x="528" y="830" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="578" y="775" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="802" font-size="20" font-weight="700" fill="#124b62">SB Clock × 1</text>
+<text x="591" y="828" font-size="17" font-weight="400" fill="#153745">SB Data와 함께 전달</text>
+<text x="591" y="852" font-size="16" font-weight="400" fill="#00746b">800 MT/s SDR</text>
+<text x="915" y="830" font-size="32" font-weight="700" fill="#28657b">→</text>
+<rect x="965" y="775" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="802" font-size="20" font-weight="700" fill="#124b62">SB Clock Rx</text>
+<text x="978" y="828" font-size="17" font-weight="400" fill="#153745">전달 클록으로 SB Data 샘플링</text>
+<text x="978" y="852" font-size="16" font-weight="400" fill="#00746b">SBINIT에서 검출한 Data/Clock 조합 사용</text>
+<rect x="40" y="895" width="1400" height="48" rx="10" fill="#153745" stroke="#153745"/>
+<text x="60" y="928" font-size="25" font-weight="700" fill="white">제어 경로</text>
+<text x="340" y="927" font-size="18" font-weight="400" fill="#d2e8ef">Track 재보정 예시  ·  요청과 결과가 서로 다른 방향으로 이동</text>
+<rect x="48" y="959" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="61" y="986" font-size="20" font-weight="700" fill="#124b62">Die A · SB Rx</text>
+<text x="61" y="1012" font-size="17" font-weight="400" fill="#153745">패턴 요청을 수신하고 Track Tx를 준비</text>
+<text x="61" y="1036" font-size="16" font-weight="400" fill="#00746b">Sideband 응답 후 Mainband Track 패턴 송신</text>
+<text x="528" y="1014" font-size="32" font-weight="700" fill="#28657b">←</text>
+<rect x="578" y="959" width="322" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="591" y="986" font-size="20" font-weight="700" fill="#124b62">B → A  /  Sideband</text>
+<text x="591" y="1012" font-size="17" font-weight="400" fill="#153745">Track 패턴 시작 요청</text>
+<text x="591" y="1036" font-size="16" font-weight="400" fill="#00746b">완료 요청도 같은 역방향으로 전달</text>
+<text x="915" y="1014" font-size="32" font-weight="700" fill="#28657b">←</text>
+<rect x="965" y="959" width="465" height="90" rx="10" fill="#fff" stroke="#b9cdd3"/>
+<text x="978" y="986" font-size="20" font-weight="700" fill="#124b62">Die B · SB Tx</text>
+<text x="978" y="1012" font-size="17" font-weight="400" fill="#153745">Track Rx 활성화 → 패턴 요청</text>
+<text x="978" y="1036" font-size="16" font-weight="400" fill="#00746b">로컬 Rx 보정 후 완료 요청</text>
+<rect x="40" y="1075" width="1400" height="48" rx="10" fill="#153745" stroke="#153745"/>
+<text x="60" y="1108" font-size="25" font-weight="700" fill="white">동작 조건</text>
+<text x="340" y="1107" font-size="18" font-weight="400" fill="#d2e8ef">클록 정지, 초기화 및 레인 고장 처리</text>
+<text x="57" y="1160" font-size="19" font-weight="700" fill="#00746b">클록 게이팅</text>
+<text x="254" y="1160" font-size="18" font-weight="400" fill="#153745">Valid 종료 후 postamble: half-rate 16 UI / quarter-rate 32 UI. Free-running 또는 재보정 요청 시 클록 유지.</text>
+<text x="57" y="1217" font-size="19" font-weight="700" fill="#00746b">초기화·훈련</text>
+<text x="254" y="1217" font-size="18" font-weight="400" fill="#153745">RESET → SBINIT → MBINIT → MBTRAIN → LINKINIT → ACTIVE. SB로 협의하고 Mainband에서 패턴을 송수신.</text>
+<text x="57" y="1274" font-size="19" font-weight="700" fill="#00746b">레인 복구</text>
+<text x="254" y="1274" font-size="18" font-weight="400" fill="#153745">MBINIT에서 레인 반전 확인. UCIe-A는 예비 레인으로 재매핑하고, UCIe-S는 조건에 따라 x16→x8 또는 x8→x4.</text>
+<text x="55" y="1330" font-size="16" font-weight="400" fill="#153745">규격 근거   UCIe 2.0  §§4.1–4.6, 5.3–5.5, 5.13   ·   기능 간 연결을 나타낸 개념도</text>
+</g></svg>

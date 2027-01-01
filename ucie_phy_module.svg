@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+<title id="title">UCIe 2.0 2D/2.5D PHY Module architecture</title>
+<desc id="desc">Two dies connected by a UCIe PHY module, showing the RDI, PHY logic, mainband data, forwarded clock, valid, track, sideband and optional advanced-package spare lanes in both directions.</desc>
+<defs>
+  <style>
+    text{font-family:Arial,'Apple SD Gothic Neo','Noto Sans CJK KR',sans-serif;fill:#172235}
+    .title{font-size:34px;font-weight:700}.sub{font-size:18px;fill:#526079}.h{font-size:22px;font-weight:700}.body{font-size:18px}.small{font-size:16px}.tiny{font-size:14px}.white{fill:#fff}.muted{fill:#526079}.bold{font-weight:700}
+    .data{stroke:#1769aa}.clock{stroke:#6749bd}.valid{stroke:#bc5a19}.track{stroke:#12806c}.sb{stroke:#9b357b}.spare{stroke:#718096}
+    .wire{fill:none;stroke-width:4;stroke-linecap:round;marker-end:url(#arrow)}.wireL{fill:none;stroke-width:4;stroke-linecap:round;marker-end:url(#arrow)}
+  </style>
+  <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="context-stroke"/></marker>
+</defs>
+<rect width="1600" height="1050" fill="#f6f8fc"/>
+<text x="72" y="75" class="title">UCIe PHY Module 구조</text>
+<text x="72" y="108" class="sub">UCIe 2.0 · 2D/2.5D 패키지 · 한 Module 쌍의 개념도 (실제 bump 배열 아님)</text>
+
+<!-- die and package boundaries -->
+<rect x="65" y="155" width="430" height="635" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="1105" y="155" width="430" height="635" rx="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="515" y="155" width="570" height="635" rx="22" fill="#eef3fb" stroke="#d9e2ee" stroke-width="2"/>
+<text x="85" y="193" class="h">Die A</text><text x="1125" y="193" class="h">Die B</text>
+<text x="695" y="193" class="h">패키지 배선 / bump</text>
+
+<!-- left stack -->
+<rect x="105" y="215" width="350" height="60" rx="11" fill="#fce7d6" stroke="#e7b792"/>
+<text x="280" y="253" text-anchor="middle" class="body bold">D2D Adapter</text>
+<text x="280" y="296" text-anchor="middle" class="small muted">RDI (Raw D2D Interface)</text>
+<path d="M280 276 V314" stroke="#526079" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="105" y="318" width="350" height="93" rx="11" fill="#e2f1dc" stroke="#a7c79d"/>
+<text x="280" y="352" text-anchor="middle" class="body bold">PHY Logic</text>
+<text x="280" y="379" text-anchor="middle" class="small">레인 매핑 · 훈련 · 복구 · 스크램블</text>
+<path d="M200 411 V435 M360 411 V435" stroke="#526079" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="105" y="440" width="235" height="218" rx="11" fill="#deedfb" stroke="#9abede"/>
+<text x="222" y="475" text-anchor="middle" class="body bold">Electrical / AFE</text>
+<rect x="126" y="495" width="193" height="58" rx="8" fill="#fff" stroke="#9abede"/>
+<text x="222" y="530" text-anchor="middle" class="body">Mainband Tx</text>
+<rect x="126" y="569" width="193" height="58" rx="8" fill="#fff" stroke="#9abede"/>
+<text x="222" y="604" text-anchor="middle" class="body">Mainband Rx</text>
+<rect x="352" y="440" width="103" height="218" rx="11" fill="#f8e2f2" stroke="#d9a5cb"/>
+<text x="404" y="478" text-anchor="middle" class="small bold">Sideband</text>
+<text x="404" y="508" text-anchor="middle" class="small">Tx / Rx</text>
+<text x="404" y="538" text-anchor="middle" class="small">제어</text>
+<text x="404" y="566" text-anchor="middle" class="small">메시지</text>
+<text x="280" y="707" text-anchor="middle" class="small muted">각 방향에 Tx 또는 Rx 경로가 있음</text>
+<text x="280" y="734" text-anchor="middle" class="small muted">Module = PHY의 반복 가능한 구성 단위</text>
+
+<!-- right counterpart -->
+<rect x="1145" y="215" width="350" height="60" rx="11" fill="#fce7d6" stroke="#e7b792"/>
+<text x="1320" y="253" text-anchor="middle" class="body bold">D2D Adapter</text>
+<text x="1320" y="296" text-anchor="middle" class="small muted">RDI</text>
+<rect x="1145" y="318" width="350" height="93" rx="11" fill="#e2f1dc" stroke="#a7c79d"/>
+<text x="1320" y="369" text-anchor="middle" class="body bold">PHY Logic</text>
+<rect x="1145" y="440" width="235" height="218" rx="11" fill="#deedfb" stroke="#9abede"/>
+<text x="1262" y="475" text-anchor="middle" class="body bold">Electrical / AFE</text>
+<rect x="1166" y="495" width="193" height="58" rx="8" fill="#fff" stroke="#9abede"/>
+<text x="1262" y="530" text-anchor="middle" class="body">Mainband Rx</text>
+<rect x="1166" y="569" width="193" height="58" rx="8" fill="#fff" stroke="#9abede"/>
+<text x="1262" y="604" text-anchor="middle" class="body">Mainband Tx</text>
+<rect x="1392" y="440" width="103" height="218" rx="11" fill="#f8e2f2" stroke="#d9a5cb"/>
+<text x="1444" y="478" text-anchor="middle" class="small bold">Sideband</text>
+<text x="1444" y="508" text-anchor="middle" class="small">Rx / Tx</text>
+
+<!-- channel signals: clean lanes in both directions -->
+<rect x="542" y="220" width="516" height="308" rx="14" fill="#ffffff" stroke="#b8d1e8"/>
+<text x="565" y="250" class="body bold">Mainband · A → B</text>
+<line x1="568" y1="285" x2="1028" y2="285" class="wire data"/><text x="800" y="278" text-anchor="middle" class="small bold">Data × N (단일 종단)</text>
+<line x1="568" y1="333" x2="1028" y2="333" class="wire clock"/><text x="800" y="326" text-anchor="middle" class="small bold">Forwarded Clock × 2</text>
+<line x1="568" y1="381" x2="1028" y2="381" class="wire valid"/><text x="800" y="374" text-anchor="middle" class="small bold">Valid × 1</text>
+<line x1="568" y1="429" x2="1028" y2="429" class="wire track"/><text x="800" y="422" text-anchor="middle" class="small bold">Track × 1</text>
+<line x1="568" y1="477" x2="1028" y2="477" class="wire spare" stroke-dasharray="9 8"/><text x="800" y="470" text-anchor="middle" class="small bold">예비 신호 (UCIe-A만)</text>
+
+<rect x="542" y="543" width="516" height="99" rx="14" fill="#ffffff" stroke="#b8d1e8"/>
+<text x="565" y="574" class="body bold">Mainband · B → A</text>
+<line x1="1028" y1="606" x2="568" y2="606" class="wireL data"/>
+<text x="800" y="599" text-anchor="middle" class="small bold">위와 동일한 신호 세트</text>
+
+<rect x="542" y="660" width="516" height="104" rx="14" fill="#ffffff" stroke="#dcadd3"/>
+<text x="565" y="691" class="body bold">Sideband · 양방향</text>
+<line x1="568" y1="721" x2="1028" y2="721" class="wire sb"/>
+<line x1="1028" y1="744" x2="568" y2="744" class="wireL sb"/>
+<text x="800" y="715" text-anchor="middle" class="small bold">방향마다 Data × 1 + Clock × 1</text>
+
+<!-- bottom facts -->
+<rect x="65" y="814" width="1470" height="186" rx="20" fill="#172b49"/>
+<text x="95" y="852" class="h white">구성별 차이</text>
+<text x="95" y="890" class="body white">UCIe-S: N = 16 또는 8 · 예비 데이터 레인 없음 · 결함 시 조건에 따라 폭 축소</text>
+<text x="95" y="928" class="body white">UCIe-A: N = 64 또는 32 · 데이터 예비 레인 각각 4 또는 2개 · Clock / Valid / Track / Sideband 복구 자원</text>
+<text x="95" y="970" class="small" fill="#b7c5db">Mainband는 고속 데이터 경로 · Sideband는 800 MHz 제어 경로 · 여러 Module을 묶어 대역폭 확장</text>
+</svg>

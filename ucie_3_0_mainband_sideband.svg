@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1570" viewBox="0 0 1500 1570"><title>UCIe 3.0 Mainband 및 Sideband 송수신 경로</title><rect width="1500" height="1570" fill="#f8fafc"/><g font-family="Arial, Apple SD Gothic Neo, sans-serif">
+<text x="58" y="58" font-size="39" fill="#172d41" font-weight="700">UCIe 3.0  /  Mainband와 Sideband 송수신 경로</text>
+<text x="60" y="95" font-size="21" fill="#172d41" font-weight="400">2D · 2.5D 단일 모듈   /   Die A → Die B   /   반대 방향에도 같은 신호 묶음 사용</text>
+<text x="60" y="133" font-size="19" fill="#176586" font-weight="700">파란색   2.0 공통 기능</text>
+<text x="355" y="133" font-size="19" fill="#aa4911" font-weight="700">Δ  주황색   3.0에서 추가되거나 달라진 동작</text>
+<rect x="50" y="155" width="1400" height="50" rx="8" fill="#16394a"/>
+<text x="72" y="189" font-size="25" fill="white" font-weight="700">MAINBAND</text>
+<text x="290" y="188" font-size="18" fill="#e0eff2" font-weight="400">48 · 64 GT/s에서의 전기적 변경과 모드별 제어 기능</text>
+<text x="60" y="238" font-size="21" fill="#172d41" font-weight="700">Die A  ·  송신기</text>
+<text x="570" y="238" font-size="21" fill="#172d41" font-weight="700">패키지 배선</text>
+<text x="990" y="238" font-size="21" fill="#172d41" font-weight="700">Die B  ·  수신기</text>
+<rect x="60" y="252" width="460" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="74" y="277" font-size="19" fill="#145978" font-weight="700">Data Tx</text>
+<text x="74" y="302" font-size="17" fill="#172d41" font-weight="400">레인 배치 → FIFO / 직렬화 → 드라이버</text>
+<text x="74" y="325" font-size="17" fill="#9d420b" font-weight="700">Δ  48·64 GT/s에서 3-tap Tx FFE</text>
+<text x="528" y="303" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="570" y="252" width="370" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="584" y="277" font-size="19" fill="#145978" font-weight="700">Data × N</text>
+<text x="584" y="302" font-size="17" fill="#172d41" font-weight="400">단일 종단 NRZ, 레인별 직렬 전송</text>
+<text x="584" y="325" font-size="17" fill="#9d420b" font-weight="700">Δ  레인당 48 / 64 GT/s 추가</text>
+<text x="948" y="303" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="990" y="252" width="450" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="1004" y="277" font-size="19" fill="#145978" font-weight="700">Data Rx</text>
+<text x="1004" y="302" font-size="17" fill="#172d41" font-weight="400">입력단 → 샘플러 → 바이트 복원 → RDI</text>
+<text x="1004" y="325" font-size="17" fill="#9d420b" font-weight="700">Δ  48·64 GT/s: 종단 → 필수 Rx EQ → 샘플러</text>
+<rect x="60" y="348" width="460" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="74" y="373" font-size="19" fill="#145978" font-weight="700">Clock Tx</text>
+<text x="74" y="398" font-size="17" fill="#172d41" font-weight="400">위상 조정 → 클록 드라이버</text>
+<text x="74" y="421" font-size="17" fill="#9d420b" font-weight="700">Δ  48·64 GT/s에서 quarter-rate 연속 클록</text>
+<text x="528" y="399" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="570" y="348" width="370" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="584" y="373" font-size="19" fill="#145978" font-weight="700">Forwarded Clock × 2</text>
+<text x="584" y="398" font-size="17" fill="#172d41" font-weight="400">데이터와 함께 두 클록 신호 전송</text>
+<text x="584" y="421" font-size="17" fill="#9d420b" font-weight="700">Δ  48 GT/s → 12 GHz  |  64 GT/s → 16 GHz</text>
+<text x="948" y="399" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="990" y="348" width="450" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="1004" y="373" font-size="19" fill="#145978" font-weight="700">Clock Rx</text>
+<text x="1004" y="398" font-size="17" fill="#172d41" font-weight="400">수신 클록 → Data 샘플러 / Valid 샘플러</text>
+<text x="1004" y="421" font-size="17" fill="#9d420b" font-weight="700">Δ  48·64 GT/s: 선택적 I/Q 위상 훈련</text>
+<rect x="60" y="444" width="460" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="74" y="469" font-size="19" fill="#145978" font-weight="700">Valid Tx</text>
+<text x="74" y="494" font-size="17" fill="#172d41" font-weight="400">기본 Valid 프레임: 4 UI High → 4 UI Low</text>
+<text x="74" y="517" font-size="17" fill="#9d420b" font-weight="700">Δ  매핑 사용 시 lp_vendor_defined → Valid 인코더</text>
+<text x="528" y="495" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="570" y="444" width="370" height="86" rx="10" fill="#eaf3f7" stroke="#b6ced9" stroke-width="2"/>
+<text x="584" y="469" font-size="19" fill="#145978" font-weight="700">Valid × 1</text>
+<text x="584" y="494" font-size="17" fill="#172d41" font-weight="400">데이터와 나란히 프레이밍 정보 전달</text>
+<text x="948" y="495" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="990" y="444" width="450" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="1004" y="469" font-size="19" fill="#145978" font-weight="700">Valid Rx</text>
+<text x="1004" y="494" font-size="17" fill="#172d41" font-weight="400">매핑 사용 시 디코더 → pl_vendor_defined (RDI)</text>
+<text x="1004" y="517" font-size="17" fill="#9d420b" font-weight="700">Δ  48·64 GT/s 직접 연결: 1비트 정정 / 2비트 검출</text>
+<rect x="60" y="540" width="460" height="86" rx="10" fill="#eaf3f7" stroke="#b6ced9" stroke-width="2"/>
+<text x="74" y="565" font-size="19" fill="#145978" font-weight="700">Track Tx</text>
+<text x="74" y="590" font-size="17" fill="#172d41" font-weight="400">상대 PHY의 요청에 맞춰 패턴 생성</text>
+<text x="528" y="591" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="570" y="540" width="370" height="86" rx="10" fill="#eaf3f7" stroke="#b6ced9" stroke-width="2"/>
+<text x="584" y="565" font-size="19" fill="#145978" font-weight="700">Track × 1</text>
+<text x="584" y="590" font-size="17" fill="#172d41" font-weight="400">클록에 정렬된 보정 패턴 전달</text>
+<text x="948" y="591" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="990" y="540" width="450" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="1004" y="565" font-size="19" fill="#145978" font-weight="700">Track Rx / PHY 훈련 제어</text>
+<text x="1004" y="590" font-size="17" fill="#172d41" font-weight="400">Track으로 샘플링 위상 변화 관찰</text>
+<text x="1004" y="613" font-size="17" fill="#9d420b" font-weight="700">Δ  TARR 협상 시 상대 Tx에 지연 조정 요청 ↓</text>
+<rect x="50" y="652" width="1400" height="50" rx="8" fill="#16394a"/>
+<text x="72" y="686" font-size="25" fill="white" font-weight="700">SIDEBAND</text>
+<text x="290" y="685" font-size="18" fill="#e0eff2" font-weight="400">800 MHz 제어 경로 · 양방향 요청과 응답에는 각각 별도의 배선 사용</text>
+<text x="60" y="735" font-size="21" fill="#172d41" font-weight="700">Die A  ·  송신기</text>
+<text x="570" y="735" font-size="21" fill="#172d41" font-weight="700">패키지 배선</text>
+<text x="990" y="735" font-size="21" fill="#172d41" font-weight="700">Die B  ·  수신기</text>
+<rect x="60" y="749" width="460" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="74" y="774" font-size="19" fill="#145978" font-weight="700">SB Data Tx</text>
+<text x="74" y="799" font-size="17" fill="#172d41" font-weight="400">제어 메시지 → 패킷 선택 → 직렬화</text>
+<text x="74" y="822" font-size="17" fill="#9d420b" font-weight="700">Δ  긴급 이벤트의 32-bit 우선 패킷 삽입</text>
+<text x="528" y="800" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="570" y="749" width="370" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="584" y="774" font-size="19" fill="#145978" font-weight="700">SB Data × 1</text>
+<text x="584" y="799" font-size="17" fill="#172d41" font-weight="400">직렬 제어 데이터</text>
+<text x="584" y="822" font-size="17" fill="#9d420b" font-weight="700">Δ  확장 거리 조건은 아래 Data·Clock 공통 참조</text>
+<text x="948" y="800" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="990" y="749" width="450" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="1004" y="774" font-size="19" fill="#145978" font-weight="700">SB Data Rx</text>
+<text x="1004" y="799" font-size="17" fill="#172d41" font-weight="400">비트 수집 → 패킷 해석 → 관리 로직</text>
+<text x="1004" y="822" font-size="17" fill="#9d420b" font-weight="700">Δ  opcode에 따라 우선 패킷 연속 처리 또는 복귀</text>
+<rect x="60" y="845" width="460" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="74" y="870" font-size="19" fill="#145978" font-weight="700">SB Clock Tx</text>
+<text x="74" y="895" font-size="17" fill="#172d41" font-weight="400">800 MHz 소스 → 게이트 → 드라이버</text>
+<text x="74" y="918" font-size="17" fill="#9d420b" font-weight="700">Δ  일반 패킷 선점 시 Clock·Data 모두 8 UI Low</text>
+<text x="528" y="896" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="570" y="845" width="370" height="86" rx="10" fill="#eaf3f7" stroke="#b6ced9" stroke-width="2"/>
+<text x="584" y="870" font-size="19" fill="#145978" font-weight="700">SB Clock × 1</text>
+<text x="584" y="895" font-size="17" fill="#172d41" font-weight="400">SB Data와 함께 샘플링 기준 전달</text>
+<text x="948" y="896" font-size="26" fill="#456474" font-weight="400">→</text>
+<rect x="990" y="845" width="450" height="86" rx="10" fill="#eaf3f7" stroke="#c16c2b" stroke-width="2"/>
+<text x="1004" y="870" font-size="19" fill="#145978" font-weight="700">SB Clock Rx</text>
+<text x="1004" y="895" font-size="17" fill="#172d41" font-weight="400">SB Data setup/hold 기준: SB Clock 하강 에지</text>
+<text x="1004" y="918" font-size="17" fill="#9d420b" font-weight="700">Δ  우선 패킷 전환 구간 인식</text>
+<text x="60" y="968" font-size="20" fill="#994512" font-weight="700">Δ  UCIe-S 확장 거리</text><text x="292" y="968" font-size="19" fill="#172d41" font-weight="400">SB Data·Clock 채널 최대 100 mm  /  확장 거리용 Tx 출력 임피던스 최대 60 Ω</text><rect x="50" y="993" width="1400" height="50" rx="9" fill="#16394a" stroke="#16394a"/><text x="72" y="1027" font-size="24" fill="white" font-weight="700">역방향 제어   ·   Die B에서 측정하고 Die A의 송신기를 조정</text><rect x="60" y="1060" width="444" height="74" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="74" y="1086" font-size="16" fill="#73503c" font-weight="400">Die A  ·  SB Rx → Mainband Tx</text><text x="74" y="1116" font-size="19" fill="#954010" font-weight="700">Tx FFE에 유효 preset 적용</text><rect x="562" y="1060" width="368" height="74" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="576" y="1086" font-size="16" fill="#73503c" font-weight="400">B → A  /  제어 메시지</text><text x="576" y="1116" font-size="19" fill="#954010" font-weight="700">EQ preset 요청 · Sideband</text><rect x="993" y="1060" width="447" height="74" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="1007" y="1086" font-size="16" fill="#73503c" font-weight="400">Die B  ·  Mainband Rx → SB Tx</text><text x="1007" y="1116" font-size="19" fill="#954010" font-weight="700">Rx deskew 훈련 중 preset 선택</text><text x="515" y="1109" font-size="31" fill="#994512" font-weight="700">←</text><text x="946" y="1109" font-size="31" fill="#994512" font-weight="700">←</text><rect x="60" y="1160" width="444" height="74" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="74" y="1186" font-size="16" fill="#73503c" font-weight="400">Die A  ·  SB Rx → Mainband Tx</text><text x="74" y="1216" font-size="19" fill="#954010" font-weight="700">Tx 지연 보정 검토 후 결과 응답</text><rect x="562" y="1160" width="368" height="74" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="576" y="1186" font-size="16" fill="#73503c" font-weight="400">B → A  /  제어 메시지</text><text x="576" y="1216" font-size="19" fill="#954010" font-weight="700">TARR 요청 · 방향 + 조정량(1/64 UI)</text><rect x="993" y="1160" width="447" height="74" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="1007" y="1186" font-size="16" fill="#73503c" font-weight="400">Die B  ·  Mainband Rx → SB Tx</text><text x="1007" y="1216" font-size="19" fill="#954010" font-weight="700">Track Rx가 동작 중 드리프트 관측</text><text x="515" y="1209" font-size="31" fill="#994512" font-weight="700">←</text><text x="946" y="1209" font-size="31" fill="#994512" font-weight="700">←</text><text x="60" y="1270" font-size="17" fill="#172d41" font-weight="400">위: 32 GT/s 초과에서 선택 가능한 훈련 요청 (§4.5.3.4.10)     아래: TARR 협상 후 Rx 자체 보정으로 충분하지 않을 때 (§4.6)</text><rect x="50" y="1300" width="1400" height="180" rx="9" fill="#fff4e8" stroke="#c16c2b"/><text x="73" y="1337" font-size="23" fill="#954010" font-weight="700">Δ  Sideband 제어 순서</text><text x="73" y="1374" font-size="19" fill="#954010" font-weight="700">PSPT 협상 후 선점</text><text x="307" y="1374" font-size="19" fill="#172d41" font-weight="400">일반 패킷의 8 UI 경계 → 8 UI idle → 32비트 우선 패킷 → 다음 우선 패킷 또는 중단 지점에서 재개</text><text x="307" y="1406" font-size="17" fill="#172d41" font-weight="400">유휴 링크에서 시작하면 추가 8 UI idle 생략 가능.  (§4.1.5.2.1)</text><text x="73" y="1447" font-size="19" fill="#954010" font-weight="700">L2SPD 협상 후 복귀</text><text x="307" y="1447" font-size="19" fill="#172d41" font-weight="400">L2에서 Tx는 두 핀 Low, Rx는 wake 검출 유지 → wake 감지 → SBINIT → 패킷 송수신 재개</text><text x="60" y="1512" font-size="17" fill="#172d41" font-weight="400">관리 기능: 초기 펌웨어 다운로드 지원   ·   UCIe Specification 3.0, §§4.1–4.6, 5.3–5.5, 5.11, 5.13, 그림 10-30</text></g></svg>
