@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="2220" viewBox="0 0 3200 2220"><title>UCIe 2.0 • D2D Adapter / PCIe Format 3 TX, RX and Replay</title>
+<rect x="0" y="0" width="3200" height="2220" rx="0" fill="#f2f6fa" stroke="#f2f6fa" stroke-width="2"/>
+<rect x="0" y="0" width="3200" height="154" rx="0" fill="#102b43" stroke="#102b43" stroke-width="2"/>
+<text x="58" y="70" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="49" font-weight="700" fill="white" text-anchor="start">UCIe 2.0    /    D2D Adapter 내부 회로</text>
+<text x="60" y="121" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="500" fill="#c3e0f2" text-anchor="start">PCIe Flit Mode    •    Format 3   /   Standard 256 B End Header    •    Retry enabled    •    FDI &amp; RDI 128 bit 예시</text>
+<polyline points="1880,78 1969,78" fill="none" stroke="#50e3d4" stroke-width="5" stroke-linejoin="round"/>
+<path fill="#50e3d4" d="M1969 78l-14 -6l0 12Z"/>
+<text x="1985" y="86" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#50e3d4" text-anchor="start">TX 데이터</text>
+<polyline points="2230,78 2319,78" fill="none" stroke="#90bfff" stroke-width="5" stroke-linejoin="round"/>
+<path fill="#90bfff" d="M2319 78l-14 -6l0 12Z"/>
+<text x="2335" y="86" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#90bfff" text-anchor="start">RX 데이터</text>
+<polyline points="2580,78 2669,78" fill="none" stroke="#d5bcff" stroke-width="5" stroke-linejoin="round"/>
+<path fill="#d5bcff" d="M2669 78l-14 -6l0 12Z"/>
+<text x="2685" y="86" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#d5bcff" text-anchor="start">클록 · 제어</text>
+<polyline points="2930,78 3019,78" fill="none" stroke="#ffad92" stroke-width="5" stroke-linejoin="round"/>
+<path fill="#ffad92" d="M3019 78l-14 -6l0 12Z"/>
+<text x="3035" y="86" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#ffad92" text-anchor="start">재전송 · 응답</text>
+<rect x="34" y="180" width="3132" height="1168" rx="10" fill="white" stroke="#c3d3df" stroke-width="2"/>
+<rect x="54" y="197" width="447" height="60" rx="6" fill="#102b43" stroke="#102b43" stroke-width="2"/>
+<text x="277.5" y="237" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="middle">Protocol Layer   /   FDI</text>
+<rect x="517" y="197" width="2166" height="60" rx="6" fill="#006f75" stroke="#006f75" stroke-width="2"/>
+<text x="1600.0" y="237" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="middle">D2D Adapter    ·    단일 스택   /   동일 다이 내부</text>
+<rect x="2699" y="197" width="447" height="60" rx="6" fill="#102b43" stroke="#102b43" stroke-width="2"/>
+<text x="2922.5" y="237" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="middle">RDI   /   Logical PHY</text>
+<path d="M509 266V1326" stroke="#c3d3df" stroke-dasharray="8 9" stroke-width="2"/>
+<path d="M2691 266V1326" stroke="#c3d3df" stroke-dasharray="8 9" stroke-width="2"/>
+<text x="73" y="291" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#006f75" text-anchor="start">TX   /   송신</text>
+<rect x="74" y="407" width="218" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="183.0" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">TX 포트</text>
+<text x="183.0" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">Flit 256 B</text>
+<text x="183.0" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">예약 필드 0</text>
+<rect x="588" y="407" width="230" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="703.0" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">입력 FIFO</text>
+<text x="703.0" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">16 B × depth</text>
+<text x="703.0" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">WR = F.fire</text>
+<polyline points="597,414 597,524" fill="none" stroke="#006f75" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="604,414 604,524" fill="none" stroke="#006f75" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="802,414 802,524" fill="none" stroke="#006f75" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="809,414 809,524" fill="none" stroke="#006f75" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M622 531l10 -12 10 12" fill="none" stroke="#7348a6" stroke-width="2"/>
+<rect x="904" y="407" width="245" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="1026.5" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">Beat 조립</text>
+<text x="1026.5" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">0…15  ·  buf[ ]</text>
+<text x="1026.5" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">PID · Marker</text>
+<polyline points="292,469 588,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M588 469l-14 -6l0 12Z"/>
+<polyline points="818,469 904,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M904 469l-14 -6l0 12Z"/>
+<polyline points="1149,469 1290,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M1290 469l-14 -6l0 12Z"/>
+<polyline points="1440,469 1570,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M1570 469l-14 -6l0 12Z"/>
+<polyline points="1850,469 1954,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M1954 469l-14 -6l0 12Z"/>
+<polyline points="2254,469 2364,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M2364 469l-14 -6l0 12Z"/>
+<polyline points="2622,469 2908,469" fill="none" stroke="#006f75" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#006f75" d="M2908 469l-14 -6l0 12Z"/>
+<text x="437" y="452" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#006f75" text-anchor="middle">lp_data[127:0]</text>
+<polyline points="292,514 588,514" fill="none" stroke="#006f75" stroke-width="2" stroke-linejoin="round"/>
+<path fill="#006f75" d="M588 514l-14 -6l0 12Z"/>
+<text x="440.0" y="502" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" fill="#006f75" text-anchor="middle">lp_stream[7:0]</text>
+<path d="M1290 383L1440 423V535L1290 575Z" stroke="#006f75" stroke-width="3" fill="#e6f6f3"/>
+<text x="1359" y="429" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#006f75" text-anchor="middle">NOP</text>
+<text x="1359" y="477" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#006f75" text-anchor="middle">NEW</text>
+<text x="1359" y="540" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#006f75" text-anchor="middle">REPLAY</text>
+<rect x="988" y="295" width="196" height="64" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="1086.0" y="335.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">NOP 생성</text>
+<polyline points="1184,327 1241,327 1241,421 1290,421" fill="none" stroke="#006f75" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#006f75" d="M1290 421l-14 -6l0 12Z"/>
+<rect x="1570" y="407" width="280" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="1710.0" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">FH · DLP 삽입</text>
+<text x="1710.0" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">B236…241</text>
+<text x="1710.0" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">Marker 우선</text>
+<rect x="1954" y="407" width="300" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="2104.0" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">CRC0 / CRC1</text>
+<text x="2104.0" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">XOR + 16 b REG ×2</text>
+<text x="2104.0" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">B252…255 삽입</text>
+<rect x="2364" y="407" width="258" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="2493.0" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">TX 출력 REG</text>
+<text x="2493.0" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">16 B / beat</text>
+<text x="2493.0" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">stall → hold</text>
+<path d="M2398 531l10 -12 10 12" fill="none" stroke="#7348a6" stroke-width="2"/>
+<rect x="2908" y="407" width="218" height="124" rx="8" fill="white" stroke="#006f75" stroke-width="2"/>
+<text x="3017.0" y="445.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#006f75" text-anchor="middle">PHY TX</text>
+<text x="3017.0" y="477.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">TX FIFO</text>
+<text x="3017.0" y="509.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">WR = R.fire</text>
+<text x="2765" y="451" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#006f75" text-anchor="middle">lp_data[127:0]</text>
+<rect x="590" y="284" width="294" height="85" rx="8" fill="white" stroke="#7348a6" stroke-width="2"/>
+<text x="737.0" y="318.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#7348a6" text-anchor="middle">DLLP 보관</text>
+<text x="737.0" y="350.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">종류별 최신 값</text>
+<polyline points="76,349 590,349" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M590 349l-14 -6l0 12Z"/>
+<text x="333.0" y="337" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#7348a6" text-anchor="middle">lp_dllp · lp_dllp_valid · lp_dllp_ofc</text>
+<polyline points="884,307 932,307 932,277 1710,277 1710,407" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M1710 407l6 -14l-12 0Z"/>
+<text x="1480" y="310" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#7348a6" text-anchor="middle">DLLP 전용 경로</text>
+<text x="1480" y="340" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="500" fill="#7348a6" text-anchor="middle">Replay RAM 우회</text>
+<text x="2115" y="312" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#006f75" text-anchor="middle">CRC 입력은 FH · DLP를 채운 뒤 확정</text>
+<text x="2115" y="349" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="500" fill="#506679" text-anchor="middle">CRC0 = B0…127    /    CRC1 = B128…241 + 14 B의 0</text>
+<text x="2900" y="316" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#006f75" text-anchor="middle">16 B × 16회 수락 = 256 B</text>
+<text x="2900" y="352" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">F.fire와 R.fire는 독립</text>
+<path d="M369 602 h44 a42 42 0 0 1 0 84 h-44Z" stroke="#7348a6" stroke-width="3" fill="white"/>
+<text x="405" y="654" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="32" font-weight="700" fill="#7348a6" text-anchor="middle">&amp;</text>
+<polyline points="147,531 147,618 369,618" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M369 618l-14 -6l0 12Z"/>
+<text x="262.5" y="612" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#7348a6" text-anchor="middle">lp_valid</text>
+<polyline points="112,531 112,645 369,645" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M369 645l-14 -6l0 12Z"/>
+<text x="262.5" y="639" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#7348a6" text-anchor="middle">lp_irdy</text>
+<polyline points="662,531 662,712 89,712 89,531" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M89 531l-6 14l12 0Z"/>
+<polyline points="353,712 353,670 369,670" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M369 670l-14 -6l0 12Z"/>
+<circle cx="353" cy="712" r="5.5" fill="#7348a6"/>
+<text x="500.5" y="702" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#7348a6" text-anchor="middle">pl_trdy</text>
+<polyline points="455,644 732,644 732,531" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M732 531l-6 14l12 0Z"/>
+<text x="529" y="630" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#7348a6" text-anchor="middle">F.fire</text>
+<path d="M2749 602 h44 a42 42 0 0 1 0 84 h-44Z" stroke="#7348a6" stroke-width="3" fill="white"/>
+<text x="2785" y="654" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="32" font-weight="700" fill="#7348a6" text-anchor="middle">&amp;</text>
+<polyline points="2500,531 2500,618 2749,618" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M2749 618l-14 -6l0 12Z"/>
+<text x="2629.0" y="612" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#7348a6" text-anchor="middle">lp_valid</text>
+<polyline points="2465,531 2465,645 2749,645" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M2749 645l-14 -6l0 12Z"/>
+<text x="2629.0" y="639" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#7348a6" text-anchor="middle">lp_irdy</text>
+<polyline points="3046,531 3046,712 2442,712 2442,531" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M2442 531l-6 14l12 0Z"/>
+<polyline points="2733,712 2733,670 2749,670" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M2749 670l-14 -6l0 12Z"/>
+<circle cx="2733" cy="712" r="5.5" fill="#7348a6"/>
+<text x="2882.5" y="702" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#7348a6" text-anchor="middle">pl_trdy</text>
+<polyline points="2835,644 3092,644 3092,531" fill="none" stroke="#7348a6" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#7348a6" d="M3092 531l-6 14l12 0Z"/>
+<text x="2909" y="630" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#7348a6" text-anchor="middle">R.fire</text>
+<text x="445" y="773" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#7348a6" text-anchor="middle">↑ lclk  ·  lp_valid ∧ lp_irdy ∧ pl_trdy</text>
+<text x="445" y="811" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">진행 중인 Flit은 valid · irdy 유지</text>
+<text x="445" y="846" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">pl_trdy = 0이면 해당 beat에서 대기</text>
+<text x="2865" y="774" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#7348a6" text-anchor="middle">R.fire → 출력 카운터 증가</text>
+<text x="2865" y="811" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">PHY가 수락할 때만 다음 beat 선택</text>
+<text x="2865" y="846" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">DLLP는 pl_trdy와 독립적으로 전달</text>
+<rect x="887" y="674" width="519" height="233" rx="10" fill="#fff5f0" stroke="#b04727" stroke-width="2"/>
+<text x="1147" y="715" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#b04727" text-anchor="middle">TX Replay Buffer   /   SRAM</text>
+<rect x="912" y="736" width="91" height="55" rx="3" fill="white" stroke="#dda994" stroke-width="2"/>
+<text x="957" y="772" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">head</text>
+<rect x="1006" y="736" width="91" height="55" rx="3" fill="#ffe0d4" stroke="#dda994" stroke-width="2"/>
+<text x="1051" y="772" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">N</text>
+<rect x="1100" y="736" width="91" height="55" rx="3" fill="white" stroke="#dda994" stroke-width="2"/>
+<text x="1145" y="772" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">N+1</text>
+<rect x="1194" y="736" width="91" height="55" rx="3" fill="white" stroke="#dda994" stroke-width="2"/>
+<text x="1239" y="772" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">…</text>
+<rect x="1288" y="736" width="91" height="55" rx="3" fill="white" stroke="#dda994" stroke-width="2"/>
+<text x="1333" y="772" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">tail</text>
+<text x="1147" y="833" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#102b43" text-anchor="middle">WR  신규 Payload  ·  RD  재전송</text>
+<text x="1147" y="872" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">미확인 Flit ≤ min(엔트리 수, 127)</text>
+<polyline points="1205,469 1205,592 989,592 989,674" fill="none" stroke="#b04727" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#b04727" d="M989 674l6 -14l-12 0Z"/>
+<circle cx="1205" cy="469" r="5.5" fill="#006f75"/>
+<text x="1081" y="577" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#b04727" text-anchor="middle">신규분 저장</text>
+<polyline points="1260,674 1260,539 1290,539" fill="none" stroke="#b04727" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1290 539l-14 -6l0 12Z"/>
+<rect x="1520" y="679" width="360" height="225" rx="8" fill="white" stroke="#b04727" stroke-width="2"/>
+<text x="1700.0" y="735.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#b04727" text-anchor="middle">TX Retry FSM</text>
+<text x="1700.0" y="767.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">ACK 수신 → head 회수</text>
+<text x="1700.0" y="799.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">NAK 수신 → RD 설정</text>
+<text x="1700.0" y="831.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">timeout → replay 예약</text>
+<text x="1700.0" y="863.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">SEQ 1…255 · 순환</text>
+<polyline points="1520,776 1406,776" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1406 776l14 6l0 -12Z"/>
+<text x="1463.0" y="764" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" fill="#b04727" text-anchor="middle">ptr</text>
+<polyline points="1520,856 1406,856" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1406 856l14 6l0 -12Z"/>
+<text x="1463.0" y="844" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" fill="#b04727" text-anchor="middle">free</text>
+<polyline points="1565,679 1565,605 1370,605 1370,554" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1370 554l-6 14l12 0Z"/>
+<text x="1464" y="591" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#b04727" text-anchor="middle">SEL</text>
+<polyline points="1660,679 1660,531" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1660 531l-6 14l12 0Z"/>
+<text x="1618" y="574" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="19" font-weight="700" fill="#b04727" text-anchor="middle">SEQ</text>
+<rect x="1990" y="679" width="365" height="225" rx="8" fill="white" stroke="#b04727" stroke-width="2"/>
+<text x="2172.5" y="735.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#b04727" text-anchor="middle">RX 응답 스케줄러</text>
+<text x="2172.5" y="767.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">정상 수신 → ACK 예약</text>
+<text x="2172.5" y="799.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">CRC 오류 → NAK 예약</text>
+<text x="2172.5" y="831.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">역방향 Payload / NOP</text>
+<text x="2172.5" y="863.5" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">FH의 모드와 S 선택</text>
+<polyline points="2170,679 2170,603 1784,603 1784,531" fill="none" stroke="#b04727" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1784 531l-6 14l12 0Z"/>
+<text x="1980" y="586" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#b04727" text-anchor="middle">보낼 ACK / NAK</text>
+<text x="1600" y="962" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">받은 ACK / NAK</text>
+<text x="2200" y="962" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">수신 판정</text>
+<text x="73" y="969" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#2359a0" text-anchor="start">RX   /   수신</text>
+<rect x="74" y="1010" width="218" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="183.0" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">RX 포트</text>
+<text x="183.0" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">pl_valid 수신</text>
+<text x="183.0" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">유효 Flit 소비</text>
+<rect x="588" y="1010" width="230" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="703.0" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">FDI 출력</text>
+<text x="703.0" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">16 B / beat</text>
+<text x="703.0" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">Stream 복원</text>
+<polyline points="597,1017 597,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="604,1017 604,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="802,1017 802,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="809,1017 809,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M622 1134l10 -12 10 12" fill="none" stroke="#7348a6" stroke-width="2"/>
+<rect x="904" y="1010" width="245" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="1026.5" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">DEMUX</text>
+<text x="1026.5" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">DLLP 추출</text>
+<text x="1026.5" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">Adapter NOP 제거</text>
+<rect x="1285" y="1010" width="260" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="1415.0" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">통과 게이트</text>
+<text x="1415.0" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">정상 Payload</text>
+<text x="1415.0" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">오류 · 중복 차단</text>
+<rect x="1640" y="1010" width="254" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="1767.0" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">FH Decode</text>
+<text x="1767.0" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">mode · S[7:0]</text>
+<text x="1767.0" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">수신 순서 확인</text>
+<rect x="1990" y="1010" width="365" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="2172.5" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">CRC 검사 × 2</text>
+<text x="2172.5" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">재계산값 XOR 수신값</text>
+<text x="2172.5" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">두 결과 모두 0 → PASS</text>
+<rect x="2414" y="1010" width="226" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="2527.0" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">RX 조립</text>
+<text x="2527.0" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">16 B × 16</text>
+<text x="2527.0" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">pl_valid → WR</text>
+<polyline points="2423,1017 2423,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="2430,1017 2430,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="2624,1017 2624,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="2631,1017 2631,1127" fill="none" stroke="#2359a0" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M2448 1134l10 -12 10 12" fill="none" stroke="#7348a6" stroke-width="2"/>
+<rect x="2908" y="1010" width="218" height="124" rx="8" fill="white" stroke="#2359a0" stroke-width="2"/>
+<text x="3017.0" y="1048.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="25" font-weight="700" fill="#2359a0" text-anchor="middle">PHY RX</text>
+<text x="3017.0" y="1080.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">RX FIFO</text>
+<text x="3017.0" y="1112.0" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">word 복원</text>
+<polyline points="2908,1072 2640,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M2640 1072l14 6l0 -12Z"/>
+<polyline points="2414,1072 2355,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M2355 1072l14 6l0 -12Z"/>
+<polyline points="1990,1072 1894,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M1894 1072l14 6l0 -12Z"/>
+<polyline points="1640,1072 1545,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M1545 1072l14 6l0 -12Z"/>
+<polyline points="1285,1072 1149,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M1149 1072l14 6l0 -12Z"/>
+<polyline points="904,1072 818,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M818 1072l14 6l0 -12Z"/>
+<polyline points="588,1072 292,1072" fill="none" stroke="#2359a0" stroke-width="6" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M292 1072l14 6l0 -12Z"/>
+<text x="2774.0" y="1057" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#2359a0" text-anchor="middle">pl_data[127:0]</text>
+<polyline points="2908,1123 2640,1123" fill="none" stroke="#2359a0" stroke-width="2" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M2640 1123l14 6l0 -12Z"/>
+<text x="2774.0" y="1111" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" fill="#2359a0" text-anchor="middle">pl_valid</text>
+<text x="440.0" y="1057" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#2359a0" text-anchor="middle">pl_data[127:0]</text>
+<polyline points="588,1123 292,1123" fill="none" stroke="#2359a0" stroke-width="2" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M292 1123l14 6l0 -12Z"/>
+<text x="440.0" y="1111" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="700" fill="#2359a0" text-anchor="middle">pl_valid</text>
+<polyline points="1740,1010 1740,904" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1740 904l-6 14l12 0Z"/>
+<polyline points="2050,1010 2050,904" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M2050 904l-6 14l12 0Z"/>
+<text x="1943" y="1056" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="17" font-weight="700" fill="#2359a0" text-anchor="middle">PASS</text>
+<polyline points="1815,1010 1815,985 2304,985 2304,904" fill="none" stroke="#b04727" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#b04727" d="M2304 904l-6 14l12 0Z"/>
+<text x="1911" y="976" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="18" font-weight="500" fill="#b04727" text-anchor="middle">순서</text>
+<polyline points="1027,1134 1027,1199 186,1199 186,1134" fill="none" stroke="#2359a0" stroke-width="3" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M186 1134l-6 14l12 0Z"/>
+<text x="626" y="1187" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#2359a0" text-anchor="middle">pl_dllp  ·  pl_dllp_valid  ·  pl_dllp_ofc</text>
+<polyline points="588,1023 292,1023" fill="none" stroke="#2359a0" stroke-width="2" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M292 1023l14 6l0 -12Z"/>
+<text x="440.0" y="1011" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="17" font-weight="700" fill="#2359a0" text-anchor="middle">pl_stream[7:0]</text>
+<text x="1640" y="1196" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#b04727" text-anchor="middle">CRC 실패 시 FH를 신뢰하지 않으며 상위 전달을 차단한다.</text>
+<text x="2665" y="1196" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#2359a0" text-anchor="middle">검사 전 임시 저장용  ·  RX Retry Buffer 없음</text>
+<rect x="64" y="1233" width="3072" height="90" rx="10" fill="#f2effb" stroke="#dbd3ed" stroke-width="2"/>
+<text x="1600" y="1269" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#7348a6" text-anchor="middle">↑ lclk     /     FDI · RDI 동기 동작     •     F.fire → 입력 WR     •     R.fire → 출력 RD     •     RX는 pl_valid 기준으로 수신     •     pl_stallreq → 신규 Flit 정지 → lp_stallack</text>
+<text x="1600" y="1305" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#102b43" text-anchor="middle">이 구현은 CRC 확인 후 FDI로 전달한다. 선행 전달 구현에서 Standard 256 B의 pl_flit_cancel은 마지막 beat 다음 사이클에 해당 Flit을 취소한다.</text>
+<rect x="34" y="1372" width="3132" height="322" rx="10" fill="white" stroke="#c3d3df" stroke-width="2"/>
+<rect x="34" y="1372" width="3132" height="61" rx="8" fill="#102b43" stroke="#102b43" stroke-width="2"/>
+<text x="60" y="1412" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">Flit 배치    /    Format 3  ·  전송 바이트 오프셋 기준  ·  필드 폭은 가독성을 위해 조정</text>
+<rect x="64" y="1455" width="1046" height="139" rx="5" fill="#eaf3ff" stroke="#2359a0" stroke-width="2"/>
+<text x="589.0" y="1491" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#2359a0" text-anchor="middle">B0 – 235</text>
+<text x="589.0" y="1530" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#2359a0" text-anchor="middle">236 B   ·   PCIe Flit 내용</text>
+<text x="589.0" y="1569" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#2359a0" text-anchor="middle">Protocol Layer가 배치한 TLP 영역</text>
+<rect x="1114" y="1455" width="410" height="139" rx="5" fill="#fff0ea" stroke="#b04727" stroke-width="2"/>
+<text x="1321.0" y="1491" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#b04727" text-anchor="middle">B236 – 237</text>
+<text x="1321.0" y="1530" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#b04727" text-anchor="middle">2 B   ·   Flit Header</text>
+<text x="1321.0" y="1569" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#b04727" text-anchor="middle">DLP0 · DLP1 대체</text>
+<rect x="1528" y="1455" width="538" height="139" rx="5" fill="#f4edff" stroke="#7348a6" stroke-width="2"/>
+<text x="1799.0" y="1491" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#7348a6" text-anchor="middle">B238 – 241</text>
+<text x="1799.0" y="1530" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#7348a6" text-anchor="middle">4 B   ·   DLP2…5</text>
+<text x="1799.0" y="1569" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#7348a6" text-anchor="middle">DLLP / Optimized_Update_FC / Marker</text>
+<rect x="2070" y="1455" width="404" height="139" rx="5" fill="#f1f4f8" stroke="#506679" stroke-width="2"/>
+<text x="2274.0" y="1491" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#506679" text-anchor="middle">B242 – 251</text>
+<text x="2274.0" y="1530" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#506679" text-anchor="middle">10 B   ·   Reserved</text>
+<text x="2274.0" y="1569" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">CRC1 입력과 구분</text>
+<rect x="2478" y="1455" width="301" height="139" rx="5" fill="#e4f7f5" stroke="#006f75" stroke-width="2"/>
+<text x="2630.5" y="1491" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#006f75" text-anchor="middle">B252 – 253</text>
+<text x="2630.5" y="1530" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#006f75" text-anchor="middle">2 B   ·   CRC0</text>
+<text x="2630.5" y="1569" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#006f75" text-anchor="middle">앞 128 B</text>
+<rect x="2783" y="1455" width="313" height="139" rx="5" fill="#e4f7f5" stroke="#006f75" stroke-width="2"/>
+<text x="2941.5" y="1491" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#006f75" text-anchor="middle">B254 – 255</text>
+<text x="2941.5" y="1530" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="#006f75" text-anchor="middle">2 B   ·   CRC1</text>
+<text x="2941.5" y="1569" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#006f75" text-anchor="middle">뒤 114 B + 0 패딩</text>
+<text x="1600" y="1636" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#102b43" text-anchor="middle">CRC-16    /    G(x) = x¹⁶ + x¹⁵ + x² + 1     ·     초기값 0000h     ·     Byte 0의 bit 0부터     ·     CRC1의 14 B 패딩은 계산용이며 링크로 추가 전송하지 않는다.</text>
+<text x="1600" y="1673" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="500" fill="#506679" text-anchor="middle">16 B 폭 예시   /   beat 14 = B224…239  (FH 포함)      •      beat 15 = B240…255  (DLP4 · DLP5, Reserved, CRC0 · CRC1)</text>
+<rect x="34" y="1718" width="1518" height="402" rx="10" fill="white" stroke="#c3d3df" stroke-width="2"/>
+<rect x="34" y="1718" width="1518" height="61" rx="8" fill="#102b43" stroke="#102b43" stroke-width="2"/>
+<text x="60" y="1758" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">Flit Header   /   Retry 사용 시   ·   S는 하나의 8 bit 필드</text>
+<text x="141" y="1870" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#102b43" text-anchor="middle">B236</text>
+<rect x="240" y="1834" width="311" height="56" rx="4" fill="#edf5ff" stroke="#2359a0" stroke-width="2"/>
+<text x="397.0" y="1870" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#2359a0" text-anchor="middle">PID</text>
+<rect x="554" y="1834" width="154" height="56" rx="4" fill="#edf5ff" stroke="#2359a0" stroke-width="2"/>
+<text x="632.5" y="1870" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#2359a0" text-anchor="middle">Stack</text>
+<rect x="711" y="1834" width="154" height="56" rx="4" fill="#edf5ff" stroke="#2359a0" stroke-width="2"/>
+<text x="789.5" y="1870" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#2359a0" text-anchor="middle">DLP</text>
+<rect x="868" y="1834" width="625" height="56" rx="4" fill="#fff1ea" stroke="#b04727" stroke-width="2"/>
+<text x="1182.0" y="1870" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#b04727" text-anchor="middle">S[7:4]</text>
+<text x="141" y="1946" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#102b43" text-anchor="middle">B237</text>
+<rect x="240" y="1910" width="311" height="56" rx="4" fill="#edf5ff" stroke="#2359a0" stroke-width="2"/>
+<text x="397.0" y="1946" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#2359a0" text-anchor="middle">Type</text>
+<rect x="554" y="1910" width="311" height="56" rx="4" fill="#fff1ea" stroke="#b04727" stroke-width="2"/>
+<text x="711.0" y="1946" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#b04727" text-anchor="middle">Mode</text>
+<rect x="868" y="1910" width="625" height="56" rx="4" fill="#fff1ea" stroke="#b04727" stroke-width="2"/>
+<text x="1182.0" y="1946" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="23" font-weight="700" fill="#b04727" text-anchor="middle">S[3:0]</text>
+<text x="319" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">7</text>
+<text x="476" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">6</text>
+<text x="633" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">5</text>
+<text x="790" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">4</text>
+<text x="947" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">3</text>
+<text x="1104" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">2</text>
+<text x="1261" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">1</text>
+<text x="1418" y="1819" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="700" fill="#506679" text-anchor="middle">0</text>
+<text x="793" y="2012" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#102b43" text-anchor="middle">Mode   00 = 현재 Flit의 명시적 SEQ     ·     01 = ACK     ·     10 = NAK     ·     11 = 예약</text>
+<text x="793" y="2053" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#b04727" text-anchor="middle">ACK는 확인한 번호를 담는다. NAK(N)은 S = N−1을 담으며 N = 1이면 S = 255다.</text>
+<text x="793" y="2092" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="500" fill="#506679" text-anchor="middle">S = 0은 예약값이다. ACK / NAK를 담을 때 같은 S에 현재 송신 번호를 함께 넣지 않는다.</text>
+<rect x="1574" y="1718" width="1592" height="402" rx="10" fill="white" stroke="#c3d3df" stroke-width="2"/>
+<rect x="1574" y="1718" width="1592" height="61" rx="8" fill="#102b43" stroke="#102b43" stroke-width="2"/>
+<text x="1600" y="1758" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="26" font-weight="700" fill="white" text-anchor="start">재전송 예시    /    A의 Flit 11에서 CRC 오류 발생   ·   중간 Flit 생략</text>
+<text x="1678" y="1825" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#102b43" text-anchor="middle">A</text>
+<polyline points="1678,1842 1678,2070" fill="none" stroke="#c3d3df" stroke-width="3" stroke-linejoin="round"/>
+<text x="3057" y="1825" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="27" font-weight="700" fill="#102b43" text-anchor="middle">B</text>
+<polyline points="3057,1842 3057,2070" fill="none" stroke="#c3d3df" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1678,1863 3057,1863" fill="none" stroke="#006f75" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#006f75" d="M3057 1863l-14 -6l0 12Z"/>
+<text x="2367.5" y="1851" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#006f75" text-anchor="middle">Payload 11   ·   CRC 불일치  →  B가 폐기</text>
+<polyline points="3057,1930 1678,1930" fill="none" stroke="#b04727" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#b04727" d="M1678 1930l14 6l0 -12Z"/>
+<text x="2367.5" y="1918" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#b04727" text-anchor="middle">역방향 FH   ·   NAK  (Mode 10, S = 10)  →  A가 11부터 재전송 예약</text>
+<polyline points="1678,1997 3057,1997" fill="none" stroke="#006f75" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#006f75" d="M3057 1997l-14 -6l0 12Z"/>
+<text x="2367.5" y="1985" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#006f75" text-anchor="middle">Replay   ·   Flit 11부터 미확인분 재전송  →  B가 CRC · 순서 재검사</text>
+<polyline points="3057,2064 1678,2064" fill="none" stroke="#2359a0" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#2359a0" d="M1678 2064l14 6l0 -12Z"/>
+<text x="2367.5" y="2052" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#2359a0" text-anchor="middle">역방향 FH   ·   ACK  (Mode 01, S = 11)  →  A가 11까지 회수</text>
+<text x="2370" y="2100" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="21" font-weight="700" fill="#b04727" text-anchor="middle">Selective NAK 미지원   ·   응답은 Mainband의 역방향 Flit Header로 전달</text>
+<text x="1600" y="2162" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="22" font-weight="700" fill="#506679" text-anchor="middle">UCIe 2.0   /   §2.1.2  ·  §3.3.3 그림 3-14, 표 3-5  ·  §3.7–3.8  ·  §10 표 10-1, 10-3     |     내부 FIFO · MUX · 파이프라인은 구현 예시  /  ● 접속점, 교차선은 비접속</text>
+<text x="1600" y="2198" font-family="Arial, Apple SD Gothic Neo, sans-serif" font-size="20" font-weight="500" fill="#506679" text-anchor="middle">단일 PCIe 스택, 정상 Active 구간의 주요 경로를 표시했다. 초기화, PM, 오류 승격 및 세부 타이머 조건은 생략했다.</text>
+</svg>
