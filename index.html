@@ -37,6 +37,7 @@ const names=['전체','회로도','시퀀스','애니메이션']
 const topics={all:'전체 자료',protocol:'Protocol Layer',fdi:'FDI',adapter:'D2D Adapter',rdi:'RDI',logical:'Logical PHY',electrical:'Electrical PHY',training:'링크 훈련',band:'Mainband · Sideband',clock:'클록 · 보정'}
 const list=[
 ['ucie20_full_stack','Protocol부터 PHY까지 전이중 회로도',1,'2','protocol fdi adapter rdi logical electrical band clock','CRC replay retry FIFO handshake flit state valid LTSM 프로토콜 어댑터 핸드셰이크'],
+['ucie20_ltsm_bit_hex','LTSM 상태별 Sideband 패킷과 Mainband 훈련 패턴',2,'2','logical training band clock','Bit Hex RESET SBINIT MBINIT MBTRAIN LINKINIT ACTIVE RXCLKCAL RXDESKEW LFSR Point Test 시퀀스'],
 ['ucie20_d2d_adapter','D2D Adapter 내부 회로와 재전송',1,'2','fdi adapter rdi','Flit CRC Replay Buffer Retry ACK NAK 송수신 TX RX FIFO PCIe Format 3 어댑터'],
 ['ucie20_circuit_ltsm','전이중 회로와 DDR 전송',3,'2','logical training clock rdi band','LTSM ACTIVE FIFO','ucie20_duplex_circuit_detail'],
 ['ucie_2_to_3_tx_rx','2.0과 3.0 송수신 경로 비교',1,'23','electrical band','TX RX 변경점'],
